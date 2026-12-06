@@ -10,12 +10,14 @@
 - **Focus:** Open & Go handoff for a separate app project; media feasibility research retained.
 - **Next:** Continue Open & Go in the new project using the handoff. Media research alternative: scope ChannelMap playback acceptance or investigate B2 MediaCheck; no media app selected.
 - **Scope:** This workspace holds research and the transit handoff. No changes to other app repositories or desktop control performed; app implementation belongs in the new project.
-- **Blockers:** None for reading the transit handoff or creating the new project. Draft core build/live API validation remain open. Media playback acceptance is still pending; desktop control requires explicit permission. Current transit handoff files are uncommitted.
+- **Blockers:** None for reading the transit handoff or creating the new project. Draft core build/live API validation remain open. Media playback acceptance is still pending; desktop control requires explicit permission.
 - **Deferred:** 4 backlog investigations/follow-ups and 4 unconfirmed observations in [TASKS.md](TASKS.md).
 
 ## Recent
 
 - 2026-10-18 — Prepared Open & Go new-project handoff with original draft core and DepTimes source snapshots; no app implementation or tests run.
+
+- 2026-10-17 — Open & Go handoff saved as spec; API shapes checked from upstream sources; draft OpenAndGoCore package (uncompiled) with tests. Next: build on a Mac and record live fixtures.
 
 - 2026-10-16 — Recommended bounded playback acceptance next; prepared research log and Git handoff.
 
