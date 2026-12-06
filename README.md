@@ -33,6 +33,7 @@ These candidates come from the October 15 research. Their order is not a build q
 | [SoundHarvest](ideas/soundharvest/README.md) | Reuse sounds hidden in personal footage | Exploring; research note | Separate utility or a Penumbra action with a VAM audio view? |
 | [DriftCheck](ideas/driftcheck/README.md) | Diagnose audio slipping out of sync | Exploring; research note | Can real long takes be diagnosed reliably, including ambiguous cases? |
 | [Open & Go](ideas/open-and-go/README.md) | Berlin transit app with personal transfer times | Selected for a personal build; spec and draft core package | Does the draft core build and pass on recorded fixtures? |
+| [Craquelure](ideas/craquelure/README.md) | Procedural paint cracks on stencil titles in Final Cut Pro and Motion | Selected for a personal build; spec v0.1, source check and Python prototype | Do single-frame analysis and reference-time inputs work in an FCP title? |
 
 ## Features and combined ideas
 
