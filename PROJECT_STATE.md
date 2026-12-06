@@ -2,7 +2,7 @@
 
 **Purpose:** Explore and compare possible future apps and website extensions. This is a research collection, not an application implementation project.
 **Phase:** Discovery
-**Last updated:** 2026-10-17
+**Last updated:** 2026-12-06
 
 ## Now
 
@@ -13,6 +13,8 @@
 - **Deferred:** 4 backlog investigations/follow-ups and 4 unconfirmed observations in [TASKS.md](TASKS.md).
 
 ## Recent
+
+- 2026-12-06 — Craquelure handoff turned into spec v0.1 after an owner interview; platform claims source-checked; Python prototype of the crack geometry run. Next: B9 on a Mac.
 
 - 2026-10-17 — Open & Go handoff saved as spec; API shapes checked from upstream sources; draft OpenAndGoCore package (uncompiled) with tests. Next: build on a Mac and record live fixtures.
 
@@ -27,6 +29,8 @@
 - 2026-10-16 — Completed B1 ChannelMap source review and defined a sample/video/timing experiment; no new runtime tests run.
 
 ## Details
+
+- [Craquelure spec](ideas/craquelure/SPEC.md), [source check](research/2026-12-06-craquelure-verification.md) and [prototype results](research/experiments/craquelure/RESULTS.md)
 
 - [AAC boundary report](research/2026-10-16-channelmap-aac-boundaries.md) and [completed B7 plan](IMPLEMENTATION_PLAN.md)
 

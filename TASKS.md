@@ -16,6 +16,8 @@ These are investigation tasks, not approved app changes. Detailed evidence and a
 
 - [ ] **B8 — Open & Go first build.** Build and test the draft [OpenAndGoCore](ideas/open-and-go/OpenAndGoCore/README.md) on a Mac (written without a compiler), record live transport.rest fixtures for the S7 → 347 scenario, and confirm the [open API questions](research/2026-10-17-open-and-go-api-verification.md#still-unverified-record-live-fixtures).
 
+- [ ] **B9 — Craquelure first build and spikes.** On a Mac: build the pass-through plug-in (M0), record host checks V1–V4, V6, V13 and V16, then run spike S1 (Locked geometry through the analysis API) and spike S2 (reference-time inputs through `scheduleInputs`). The owner decides Locked for v1 or v2 after S1. Add the reference photo to the project repository. [Spec](ideas/craquelure/SPEC.md), [checks](ideas/craquelure/SPEC.md#12-checks-that-need-the-mac).
+
 ## Inbox
 
 - [ ] **I1 — Reproduce MediaCheck cancel/restart races.** Source lacks child cancellation and run-generation protection; actual stale-result/worker-lifetime behavior is not yet tested. [Analysis](research/2026-10-16-mediacheck-gap.md).

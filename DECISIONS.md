@@ -2,6 +2,18 @@
 
 Record what to explore, combine, pursue or park, why, and what would justify revisiting it. Historical recommendations remain proposals until explicitly adopted.
 
+## 2026 12 06 — Craquelure personal build
+
+**Decision:** Record the owner's Craquelure handoff as a selected personal build and write its first spec here until a project repository exists.
+
+**Owner choices (interview):** personal use but release-ready from the first build; name Craquelure with bundle ID `com.lucesumbrarum.craquelure`; v1 covers an FCP title and an effect on footage, so Color Key is v1; Reference Frame geometry is v1 if its spike passes; Locked geometry is decided after a spike that follows the pass-through milestone.
+
+**Reason:** The owner supplied a build handoff with milestones and acceptance criteria. The cloud session had no Mac or FxPlug SDK, so it checked the platform claims against Apple's documentation and shipping plug-in source, and tested the geometry algorithm with a Python prototype.
+
+**Effect:** [Spec](ideas/craquelure/SPEC.md), [handoff as received](ideas/craquelure/HANDOFF.md), [source check](research/2026-12-06-craquelure-verification.md) and [prototype](research/experiments/craquelure/RESULTS.md). The spec drops the handoff's promise of identical cracks at every preview resolution, because the prototype could not reproduce it. The media candidates and Open & Go are unaffected.
+
+**Revisit when:** spike S1 or S2 fails on the Mac, or the first host build contradicts the input-bounds or row-order findings.
+
 ## 2026 10 17 — Open & Go personal build
 
 **Decision:** Record the owner's Open & Go handoff as a selected personal build and draft its pure core here until an app repository exists.

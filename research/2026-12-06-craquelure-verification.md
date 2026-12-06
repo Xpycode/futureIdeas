@@ -1,6 +1,6 @@
 # Craquelure: source check of the handoff (2026-12-06)
 
-The [handoff](../ideas/craquelure/HANDOFF.md) marks several items **VERIFY** "against the installed SDK". The cloud session has no Mac and no SDK, so this check is documentary. Nothing here was run in Motion or Final Cut Pro. The [spec](../ideas/craquelure/SPEC.md) uses the corrected facts and carries the open items as on-Mac checks (V1–V14 below).
+The [handoff](../ideas/craquelure/HANDOFF.md) marks several items **VERIFY** "against the installed SDK". The cloud session has no Mac and no SDK, so this check is documentary. Nothing here was run in Motion or Final Cut Pro. The [spec](../ideas/craquelure/SPEC.md) uses the corrected facts and carries the open items as on-Mac checks (V1–V16 below; the spec's section 12 is the working list).
 
 ## How it was checked
 
@@ -81,10 +81,24 @@ Details worth keeping:
 | V8 | Do several instances share one XPC process; does the cache survive between renders; what happens after a forced kill | M4 |
 | V9 | Does retyping title text in FCP re-render the filter live, without stale frames | M7 |
 | V10 | Does FCP show a Mix slider only when published | M7 |
-| V11 | Is the push-button selector on the main thread | v2 |
-| V12 | Locked spike: can `desiredAnalysisTimeRange` return one frame; what frame arrives for a filter on a group inside a title; does `setCustomParameterValue` in `cleanupAnalysis` persist across save/reopen | v2 gate |
+| V11 | Is the push-button selector on the main thread | spike S1 |
+| V12 | Locked spike: can `desiredAnalysisTimeRange` return one frame; what frame arrives for a filter on a group inside a title; does `setCustomParameterValue` in `cleanupAnalysis` persist across save/reopen | spike S1 |
 | V13 | Is a sandboxed XPC service accepted by both hosts and by notarisation | M0, release |
-| V14 | Swift floating-point contraction: does the engine give the same graph hash in Debug and Release, and on Intel if supported | M3 |
+| V14 | Swift floating-point contraction: does the engine give the same graph hash in Debug and Release | M3 |
+| V15 | `scheduleInputs` for Reference Frame geometry: must the current frame be requested too; does the reference-time source arrive for a group, a title and a clip; which timing API calls convert a frame offset to a time | spike S2 |
+| V16 | How hosts treat parameters added in a later plug-in version when opening an older document; is a hidden parameter's default stored | M0 |
+
+## Prototype
+
+A fourth agent built a Python prototype of the geometry algorithm and ran six experiments on clean "Tram" stencils: [results](experiments/craquelure/RESULTS.md), [contact sheet](experiments/craquelure/out/e1_contact_tram_seeds1-8.png).
+
+- **Look:** plausible. 6–9 cracks per plate, origins at letter corners and the border, gradual bends, tapered tips. Remaining faults are listed in the results.
+- **Resolution:** re-analysing the same stencil at another render size never reproduced the graph bit for bit. UHD against HD, re-rasterised: all origins matched in 8 of 8 seeds, the full structure in 5 of 8. At a quarter of UHD single cracks jumped by up to 10% of the long edge.
+- **Motion:** integer-pixel shifts reproduce exactly when the seeding field is anchored to the paint. Sub-pixel shifts changed the structure in 21 of 36 cases.
+- **Determinism:** the same input and seed gave a byte-identical graph across runs and processes.
+- **Size:** 136–277 vertices at defaults.
+
+These numbers are why the spec separates "one graph drawn at any scale" (exact) from "re-analysis at another scale" (not guaranteed), anchors the analysis frame to the paint, and adds Reference Frame geometry. `scheduleInputs`, which Reference Frame relies on, is documented ("the application will assume that a filter needs only the current frame of its effect source" without it; with it, one source tile per request) but untested here (V15).
 
 ## Algorithm findings
 
