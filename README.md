@@ -34,6 +34,7 @@ These candidates come from the October 15 research. Their order is not a build q
 | [DriftCheck](ideas/driftcheck/README.md) | Diagnose audio slipping out of sync | Exploring; research note | Can real long takes be diagnosed reliably, including ambiguous cases? |
 | [Open & Go](ideas/open-and-go/README.md) | Berlin transit app with personal transfer times | Selected for a personal build; spec and draft core package | Does the draft core build and pass on recorded fixtures? |
 | [Craquelure](ideas/craquelure/README.md) | Procedural paint cracks on stencil titles in Final Cut Pro and Motion | Selected for a personal build; spec v0.1, source check and Python prototype | Do single-frame analysis and reference-time inputs work in an FCP title? |
+| [Craquelure transition](ideas/craquelure-transition/README.md) | A Final Cut Pro transition that cracks and flakes like old paint | Inbox; concept note, browser prototype and parameter research | Motion-only template first, or an FxPlug 4 plug-in? |
 
 ## Features and combined ideas
 
