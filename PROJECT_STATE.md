@@ -14,7 +14,7 @@
 
 ## Recent
 
-- 2026-12-06 — New inbox idea: craquelure transition, with a concept note and scrubbable browser prototype. No status decision; next question is a matte test in a real editor.
+- 2026-12-06 — New inbox idea: craquelure transition for Final Cut Pro. Browser prototype with falling flakes and value, variety and curve controls; particle-parameter research recorded. No status decision; next question is a Motion template test on a Mac.
 
 - 2026-10-17 — Open & Go handoff saved as spec; API shapes checked from upstream sources; draft OpenAndGoCore package (uncompiled) with tests. Next: build on a Mac and record live fixtures.
 

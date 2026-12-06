@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Layout: one column, the frame first, transport under it, settings and notes below. */
+  /* Layout: one column, the frame first, transport under it, then three groups of controls and notes. */
   --bg: #eceeea;
   --panel: #f7f8f5;
   --ink: #1d211f;
@@ -51,27 +51,34 @@ header p { margin: 0; color: var(--muted); max-width: 62ch; }
 .stage canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
 .transport { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .transport input[type="range"] { flex: 1 1 180px; min-width: 0; }
-.readout { font: 500 13px/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-button, .file {
+.readout, output { font: 500 13px/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+button, .file, select {
   font: 500 14px/1 var(--body); color: var(--ink);
   background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
   padding: 10px 14px; cursor: pointer;
 }
+select { padding: 8px 10px; width: 100%; }
 button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); min-width: 84px; }
-button:focus-visible, .file:focus-within, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:focus-visible, .file:focus-within, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .file { display: inline-flex; align-items: center; }
 .file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-input[type="range"] { accent-color: var(--accent); }
-.settings {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 22px;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px;
-}
-.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.field label, .check { font-size: 14px; }
-.field label span { font: 500 13px/1 var(--mono); color: var(--muted); float: right; font-variant-numeric: tabular-nums; }
-.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+input[type="range"] { accent-color: var(--accent); width: 100%; margin: 0; }
+.bar { display: flex; gap: 10px 14px; flex-wrap: wrap; align-items: center; }
+.bar .len { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; min-width: 0; font-size: 14px; }
+.check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; font-size: 14px; }
 .check input { accent-color: var(--accent); width: 16px; height: 16px; }
+details.group { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+details.group > summary {
+  cursor: pointer; padding: 12px 16px; font: 600 16px/1.2 var(--display);
+  display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+}
+details.group > summary small { font: 400 13px/1.3 var(--body); color: var(--muted); }
+.params { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px 24px; padding: 4px 16px 16px; }
+.param { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.param > label { font-size: 14px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.subs { display: flex; flex-direction: column; gap: 4px; padding-left: 12px; border-left: 2px solid var(--line); }
+.sub { display: grid; grid-template-columns: 58px 1fr 26px; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.sub canvas { width: 26px; height: 16px; color: var(--accent); }
 .notes { display: flex; flex-direction: column; gap: 8px; max-width: 65ch; }
 .notes h2 { font: 600 18px/1.2 var(--display); margin: 6px 0 0; }
 .notes p { margin: 0; color: var(--muted); }
@@ -82,50 +89,39 @@ input[type="range"] { accent-color: var(--accent); }
 <main>
   <header>
     <h1>Craquelure transition</h1>
-    <p>Old paint cracks its way from clip A to clip B. Drag the slider to step through it, or change how many places the cracks start from.</p>
+    <p>Old paint cracks, then flakes off clip A to show clip B. Drag the slider to step through it. Each setting below has a value, and where it helps, a variety amount and a curve.</p>
   </header>
 
-  <div class="stage"><canvas id="cv" width="1600" height="900" aria-label="Preview of the transition. Click to play or pause."></canvas></div>
+  <div class="stage"><canvas id="cv" width="1400" height="788" aria-label="Preview of the transition. Click to play or pause."></canvas></div>
 
   <div class="transport">
     <button class="primary" id="play" type="button">Play</button>
     <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Progress through the transition">
-    <span class="readout" id="readout">frame 0 / 63</span>
+    <span class="readout" id="readout">frame 0 / 75</span>
   </div>
 
-  <div class="settings">
-    <div class="field">
-      <label for="centres">Starting points <span id="centresVal">8</span></label>
-      <input id="centres" type="range" min="1" max="24" value="8">
-    </div>
-    <div class="field">
-      <label for="dur">Length <span id="durVal">2.5 s</span></label>
-      <input id="dur" type="range" min="0.5" max="6" step="0.1" value="2.5">
-    </div>
-    <div class="field">
-      <div class="row">
-        <button id="reroll" type="button">New pattern</button>
-        <span class="readout" id="seedVal">pattern 0</span>
-      </div>
-      <div class="row">
-        <label class="check" for="loop"><input id="loop" type="checkbox" checked> Loop</label>
-        <label class="check" for="matte"><input id="matte" type="checkbox"> Show matte</label>
-      </div>
-    </div>
-    <div class="field">
-      <div class="row">
-        <label class="file" for="fileA">Choose clip A<input id="fileA" type="file" accept="image/*"></label>
-        <label class="file" for="fileB">Choose clip B<input id="fileB" type="file" accept="image/*"></label>
-      </div>
-    </div>
+  <div class="bar">
+    <button id="reroll" type="button">New pattern</button>
+    <span class="readout" id="seedVal">pattern 0</span>
+    <label class="len" for="dur">Length <input id="dur" type="range" min="0.5" max="6" step="0.1" value="3"> <output id="durVal">3.0 s</output></label>
+    <label class="check" for="loop"><input id="loop" type="checkbox" checked> Loop</label>
+    <label class="check" for="matte"><input id="matte" type="checkbox"> Show matte</label>
+    <label class="file" for="fileA">Choose clip A<input id="fileA" type="file" accept="image/*"></label>
+    <label class="file" for="fileB">Choose clip B<input id="fileB" type="file" accept="image/*"></label>
+    <button id="reset" type="button">Reset settings</button>
   </div>
+
+  <div id="groups"></div>
 
   <section class="notes">
     <h2>How it grows</h2>
-    <p><strong>Hairlines first.</strong> One starting point sends out a few long cracks. More starting points appear as the transition runs, each one sooner than the last. A crack stops when it meets another, and side cracks branch off at roughly right angles, which is what gives craquelure its net of small islands.</p>
-    <p><strong>Then the paint gives way.</strong> Older cracks are wider than young ones. From about 40% onward every crack keeps widening until the islands of clip A are gone.</p>
-    <p><strong>Same pattern every time.</strong> The whole crack network is worked out once from the pattern number, and each frame is drawn only from the progress value. That is why it scrubs cleanly in both directions, and why a render would match the preview.</p>
-    <p><strong>Show matte</strong> displays the transition as white on black. Exported as a video, that matte could drive the wipe in most editors.</p>
+    <p><strong>Hairlines first.</strong> A starting point sends out a few long cracks. A crack stops when it meets another, and side cracks branch off it, which gives craquelure its net of small islands.</p>
+    <p><strong>Then the paint leaves.</strong> Each island closed off by cracks becomes a flake. Flakes let go in an order you choose, then fall, spin, tumble and fade. The other mode widens the cracks until nothing of clip A is left.</p>
+    <p><strong>Same result every time.</strong> The crack network and the flakes are worked out once from the pattern number. Each frame is drawn only from the progress value, so it scrubs in both directions and a render would match the preview.</p>
+    <h2>Where the controls come from</h2>
+    <p><strong>Variety</strong> follows the pattern in Apple Motion, where Birth Rate, Life, Speed, Angle, Spin and Scale each have a matching Randomness setting, and a Random Seed fixes the result.</p>
+    <p><strong>Curve</strong> follows the over-life settings in Motion, Trapcode Particular and Unity: a value that changes across a lifetime instead of staying fixed. Here a curve bends how something builds up over the transition, such as starting points arriving slowly and then in a rush.</p>
+    <p><strong>Release order</strong> borrows from the Shatter effect in After Effects, where a gradient decides which pieces break away first.</p>
   </section>
 </main>
 
@@ -135,8 +131,9 @@ input[type="range"] { accent-color: var(--accent); }
   const GW = Math.ceil(SIM_W / CELL), GH = Math.ceil(SIM_H / CELL);
   const STEPS = 420, STEP = 2.6;   // growth is simulated in 420 steps of 2.6 px
   const GROW = 0.78;               // share of the transition during which new cracks appear
-  const FLOOD_FROM = 0.42;         // progress at which cracks start widening to cover the frame
   const FPS = 25, CHUNK = 5;
+  const RIM = '#1a120c', FLAKE_BACK = '#6a5846';
+  const GRAVITY = 14000, EXPAND = CELL + 1.5;
 
   function rng(a) {
     return function () {
@@ -146,29 +143,85 @@ input[type="range"] { accent-color: var(--accent); }
       return ((t ^ t >>> 14) >>> 0) / 4294967296;
     };
   }
+  const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  // One-number curve from 0 to 1. b = 0 is a straight line, b > 0 starts slowly, b < 0 starts fast.
+  function bias(x, b) {
+    x = clamp01(x);
+    return b >= 0 ? Math.pow(x, 1 + 2.5 * b) : 1 - Math.pow(1 - x, 1 - 2.5 * b);
+  }
+  function biasInv(y, b) {
+    y = clamp01(y);
+    return b >= 0 ? Math.pow(y, 1 / (1 + 2.5 * b)) : 1 - Math.pow(1 - y, 1 / (1 - 2.5 * b));
+  }
+  const vary = (u, amount) => 1 + (u * 2 - 1) * amount;
+
+  // ---- Settings. regen: the crack network has to be rebuilt when it changes.
+  const GROUPS = [
+    { id: 'emit', title: 'Starting points', hint: 'where and when cracks begin', open: true, params: [
+      { id: 'centres', label: 'Starting points', min: 1, max: 24, step: 1, value: 8, regen: true,
+        curve: { id: 'arrival', value: 0.3, label: 'Arrival' } },
+      { id: 'rays', label: 'Cracks per point', min: 2, max: 8, step: 1, value: 4, regen: true,
+        variety: { id: 'raysVar', value: 0.3 } },
+      { id: 'placement', label: 'Where they appear', regen: true, value: 'spread',
+        options: [['spread', 'Spread out'], ['centre', 'Centre first'], ['edges', 'Edges first'], ['lr', 'Left to right'], ['td', 'Top to bottom']] }
+    ] },
+    { id: 'cracks', title: 'Cracks', hint: 'how each crack travels and thickens', open: false, params: [
+      { id: 'speed', label: 'Speed', min: 0.4, max: 2, step: 0.05, value: 1, regen: true, fmt: v => v.toFixed(2) + '×',
+        variety: { id: 'speedVar', value: 0.3 } },
+      { id: 'life', label: 'Reach', min: 0.1, max: 1, step: 0.05, value: 1, regen: true, fmt: v => v >= 1 ? 'until blocked' : Math.round(v * 100) + '%',
+        variety: { id: 'lifeVar', value: 0.3 } },
+      { id: 'wander', label: 'Wander', min: 0, max: 2.5, step: 0.05, value: 1, regen: true, fmt: v => v.toFixed(2) + '×' },
+      { id: 'branch', label: 'Side cracks', min: 0, max: 2.5, step: 0.05, value: 1, regen: true, fmt: v => v.toFixed(2) + '×',
+        curve: { id: 'branchCurve', value: 0.2, label: 'Build-up' } },
+      { id: 'angle', label: 'Branch angle', min: 30, max: 90, step: 1, value: 90, regen: true, fmt: v => v + '°',
+        variety: { id: 'angleVar', value: 0.35 } },
+      { id: 'thick', label: 'Thickness', min: 0.4, max: 3, step: 0.05, value: 1, fmt: v => v.toFixed(2) + '×',
+        variety: { id: 'thickVar', value: 0.3 }, curve: { id: 'thickCurve', value: -0.6, label: 'With age' } }
+    ] },
+    { id: 'paint', title: 'Paint and flakes', hint: 'how clip A leaves the frame', open: true, params: [
+      { id: 'mode', label: 'Paint leaves by', value: 'flake', options: [['flake', 'Flakes falling'], ['widen', 'Cracks widening']] },
+      { id: 'start', label: 'Starts at', min: 0.2, max: 0.7, step: 0.01, value: 0.4, fmt: v => Math.round(v * 100) + '%' },
+      { id: 'order', label: 'Release order', value: 'cracked',
+        options: [['cracked', 'Where it cracked first'], ['top', 'Top first'], ['bottom', 'Bottom first'], ['centre', 'Centre first']],
+        variety: { id: 'orderVar', value: 0.25 }, curve: { id: 'releaseCurve', value: 0.15, label: 'Build-up' } },
+      { id: 'flakeLife', label: 'Flake life', min: 0.1, max: 0.6, step: 0.01, value: 0.3, fmt: v => Math.round(v * 100) + '% of length',
+        variety: { id: 'flakeLifeVar', value: 0.3 } },
+      { id: 'gravity', label: 'Gravity', min: 0, max: 3, step: 0.05, value: 1, fmt: v => v.toFixed(2) + '×' },
+      { id: 'kick', label: 'Kick', min: 0, max: 3, step: 0.05, value: 0.6, fmt: v => v.toFixed(2) + '×',
+        variety: { id: 'kickVar', value: 0.5 } },
+      { id: 'spin', label: 'Spin', min: 0, max: 3, step: 0.05, value: 1, fmt: v => v.toFixed(2) + '×',
+        variety: { id: 'spinVar', value: 0.6 } },
+      { id: 'tumble', label: 'Tumble', min: 0, max: 3, step: 0.05, value: 1, fmt: v => v.toFixed(2) + '×' },
+      { id: 'endScale', label: 'Size at end of life', min: 0.2, max: 1.6, step: 0.05, value: 0.75, fmt: v => Math.round(v * 100) + '%' },
+      { id: 'fade', label: 'Fade out over the last', min: 0, max: 1, step: 0.05, value: 0.35, fmt: v => Math.round(v * 100) + '% of life' }
+    ] }
+  ];
+  const P = {}, DEFAULTS = {}, REGEN = new Set(), controls = [];
 
   // ---- Crack network: computed once per pattern, every point stamped with the step it appeared.
-  function generate(seed, nCentres) {
-    const rnd = rng(seed);
+  function generate(seed) {
+    const rnd = rng(seed), fr = rng(seed ^ 0x51ed27);
     const grid = new Int32Array(GW * GH);          // 0 = clear, otherwise crack id + 1
-    const CO = 30, CW = Math.ceil(SIM_W / CO), CH = Math.ceil(SIM_H / CO);
-    const coarse = new Uint8Array(CW * CH);
+    const gridT = new Float32Array(GW * GH);       // step at which that cell cracked
     const cracks = [], centres = [], ptRef = [];
     let active = [];
+    const branchAngle = P.angle * Math.PI / 180;
 
-    function spawn(x, y, ang, level, t, speed) {
-      const c = { id: cracks.length, x, y, ang, level, speed, pts: [x, y], t: [t],
-                  alive: true, grace: 5, curl: (rnd() - 0.5) * 0.014 };
+    function spawn(x, y, ang, level, t, baseSpeed) {
+      const c = { id: cracks.length, x, y, ang, level, pts: [x, y], t: [t], alive: true, grace: 5, acc: 0,
+                  speed: Math.max(0.15, Math.min(4, baseSpeed * P.speed * vary(rnd(), P.speedVar * 0.8))),
+                  maxLen: P.life >= 1 ? Infinity : Math.max(6, P.life * P.life * 700 * vary(rnd(), P.lifeVar * 0.8)),
+                  curl: (rnd() - 0.5) * 0.014 * P.wander, wr: rnd() };
       cracks.push(c); active.push(c);
       return c;
     }
-    function mark(cx, cy, id) {
+    function mark(cx, cy, id, t) {
       const i = cy * GW + cx;
-      if (!grid[i]) grid[i] = id + 1;
+      if (!grid[i]) { grid[i] = id + 1; gridT[i] = t; }
     }
     function advance(c, t) {
-      c.ang += c.curl + (rnd() - 0.5) * (0.14 + 0.05 * c.level);
-      if (rnd() < 0.018) c.ang += (rnd() - 0.5) * 1.0;      // occasional kink
+      c.ang += c.curl + (rnd() - 0.5) * (0.14 + 0.05 * c.level) * P.wander;
+      if (rnd() < 0.018 * P.wander) c.ang += (rnd() - 0.5) * 1.0;      // occasional kink
       const nx = c.x + Math.cos(c.ang) * STEP, ny = c.y + Math.sin(c.ang) * STEP;
       if (nx < 0 || ny < 0 || nx >= SIM_W || ny >= SIM_H) {
         c.pts.push(nx, ny); c.t.push(t); c.alive = false; return;
@@ -178,11 +231,11 @@ input[type="range"] { accent-color: var(--accent); }
         c.pts.push(nx, ny); c.t.push(t); c.alive = false; return;
       }
       const pcx = (c.x / CELL) | 0, pcy = (c.y / CELL) | 0;
-      mark(cx, cy, c.id);
-      if (cx !== pcx && cy !== pcy) mark(cx, pcy, c.id);    // close diagonal gaps so nothing slips through
-      coarse[((ny / CO) | 0) * CW + ((nx / CO) | 0)] = 1;
+      mark(cx, cy, c.id, t);
+      if (cx !== pcx && cy !== pcy) mark(cx, pcy, c.id, t); // close diagonal gaps so nothing slips through
       c.x = nx; c.y = ny; c.pts.push(nx, ny); c.t.push(t); c.grace--;
       ptRef.push(c.id, c.t.length - 1);
+      if (c.t.length > c.maxLen) c.alive = false;           // ran out of reach
     }
     function roomAhead(x, y, ang) {
       for (let k = 3; k <= 8; k++) {
@@ -192,19 +245,6 @@ input[type="range"] { accent-color: var(--accent); }
       }
       return true;
     }
-    function placeCentre(first) {
-      if (first) return [SIM_W * (0.3 + rnd() * 0.4), SIM_H * (0.3 + rnd() * 0.4)];
-      let best = null, bestScore = -Infinity;
-      for (let k = 0; k < 24; k++) {
-        const x = SIM_W * (0.05 + rnd() * 0.9), y = SIM_H * (0.06 + rnd() * 0.88);
-        let d = Infinity;
-        for (const [qx, qy] of centres) d = Math.min(d, Math.hypot(x - qx, y - qy));
-        if (coarse[((y / CO) | 0) * CW + ((x / CO) | 0)]) d -= 400;   // prefer untouched paint
-        if (d > bestScore) { bestScore = d; best = [x, y]; }
-      }
-      return best;
-    }
-
     // Distance from every grid cell to the nearest crack, in cells.
     function distField() {
       const dist = new Float32Array(GW * GH);
@@ -250,55 +290,69 @@ input[type="range"] { accent-color: var(--accent); }
         const gx = best % GW, gy = (best / GW) | 0;
         picked.push([gx, gy, bd]);
         const x = (gx + 0.5) * CELL, y = (gy + 0.5) * CELL, base = rnd() * Math.PI * 2;
-        centres.push([x, y]);
         for (let r = 0; r < 3; r++) spawn(x, y, base + r * Math.PI * 2 / 3 + (rnd() - 0.5) * 0.6, 1, step, 1);
       }
     }
     const voidSteps = [0.5, 0.62, 0.74, 0.84].map(f => Math.floor(STEPS * f));
 
-    // Each starting point arrives sooner after the previous one than the one before it did.
-    const centreSteps = [];
-    for (let i = 0; i < nCentres; i++) {
-      centreSteps.push(Math.floor(STEPS * 0.72 * (1 - Math.pow(1 - i / nCentres, 1.7))));
+    // Starting points: well spaced positions, then put in the chosen order of appearance.
+    const N = P.centres;
+    for (let i = 0; i < N; i++) {
+      if (i === 0) { centres.push([SIM_W * (0.3 + rnd() * 0.4), SIM_H * (0.3 + rnd() * 0.4)]); continue; }
+      let best = null, bestD = -1;
+      for (let k = 0; k < 24; k++) {
+        const x = SIM_W * (0.05 + rnd() * 0.9), y = SIM_H * (0.06 + rnd() * 0.88);
+        let d = Infinity;
+        for (const [qx, qy] of centres) d = Math.min(d, Math.hypot(x - qx, y - qy));
+        if (d > bestD) { bestD = d; best = [x, y]; }
+      }
+      centres.push(best);
     }
+    const mid = q => Math.hypot(q[0] - SIM_W / 2, (q[1] - SIM_H / 2) * 1.6);
+    if (P.placement === 'centre') centres.sort((a, b) => mid(a) - mid(b));
+    else if (P.placement === 'edges') centres.sort((a, b) => mid(b) - mid(a));
+    else if (P.placement === 'lr') centres.sort((a, b) => a[0] - b[0]);
+    else if (P.placement === 'td') centres.sort((a, b) => a[1] - b[1]);
+    const centreSteps = centres.map((_, i) => Math.floor(STEPS * 0.72 * biasInv(i / N, P.arrival)));
     let nextCentre = 0;
 
     for (let step = 0; step < STEPS; step++) {
       const prog = step / STEPS;
 
-      while (nextCentre < nCentres && centreSteps[nextCentre] <= step) {
-        const [x, y] = placeCentre(nextCentre === 0);
-        centres.push([x, y]);
-        const rays = 3 + Math.floor(rnd() * 3), base = rnd() * Math.PI * 2;
+      while (nextCentre < N && centreSteps[nextCentre] <= step) {
+        const [x, y] = centres[nextCentre];
+        const rays = Math.max(1, Math.round(P.rays * vary(rnd(), P.raysVar))), base = rnd() * Math.PI * 2;
         for (let r = 0; r < rays; r++) {
           spawn(x, y, base + r * Math.PI * 2 / rays + (rnd() - 0.5) * 0.7, 0, step, 2);
         }
         nextCentre++;
       }
-
       if (voidSteps.includes(step)) fillVoids(step);
 
       const n = active.length;
       for (let i = 0; i < n; i++) {
         const c = active[i];
-        for (let k = 0; k < c.speed && c.alive; k++) advance(c, step + (k + 1) / c.speed);
+        c.acc += c.speed;
+        const moves = Math.floor(c.acc); c.acc -= moves;
+        for (let k = 0; k < moves && c.alive; k++) advance(c, step + (k + 1) / moves);
         // side crack from a moving tip
-        if (c.alive && c.level < 5 && c.t.length > 8 && rnd() < 0.012 + 0.02 * prog) {
+        if (c.alive && c.level < 5 && c.t.length > 8 && rnd() < (0.012 + 0.02 * prog) * P.branch) {
           const side = rnd() < 0.5 ? 1 : -1;
-          const ang = c.ang + side * (Math.PI / 2 + (rnd() - 0.5) * 0.7);
+          const ang = c.ang + side * (branchAngle + (rnd() - 0.5) * 2 * P.angleVar);
           if (roomAhead(c.x, c.y, ang)) spawn(c.x, c.y, ang, c.level + 1, step, 1);
         }
       }
 
-      // side cracks from paint that cracked earlier; more of them as time goes on
+      // side cracks from paint that cracked earlier
       if (step < STEPS * 0.92 && ptRef.length) {
-        const attempts = 1 + Math.floor(7 * Math.pow(prog, 1.5));
+        const want = P.branch * (1 + 7 * bias(prog, P.branchCurve));
+        const attempts = Math.floor(want) + (rnd() < want % 1 ? 1 : 0);
         for (let a = 0; a < attempts; a++) {
           const r = Math.floor(rnd() * (ptRef.length / 2)) * 2;
           const c = cracks[ptRef[r]], j = ptRef[r + 1];
           if (c.level >= 5 || j < 1 || j >= c.t.length - 1) continue;
           const dir = Math.atan2(c.pts[2 * j + 3] - c.pts[2 * j - 1], c.pts[2 * j + 2] - c.pts[2 * j - 2]);
-          const ang = dir + (rnd() < 0.5 ? 1 : -1) * Math.PI / 2 + (rnd() - 0.5) * 0.6;
+          const ang = dir + (rnd() < 0.5 ? 1 : -1) * (branchAngle + (rnd() - 0.5) * 1.7 * P.angleVar);
           const x = c.pts[2 * j], y = c.pts[2 * j + 1];
           if (roomAhead(x, y, ang)) spawn(x, y, ang, c.level + 1, step, 1);
         }
@@ -310,7 +364,139 @@ input[type="range"] { accent-color: var(--accent); }
     const dist = distField();
     let maxD = 0;
     for (let i = 0; i < dist.length; i++) if (dist[i] > maxD && dist[i] < 1e8) maxD = dist[i];
-    return { cracks, floodWidth: 2 * (maxD * CELL + CELL) + 8 };
+
+    // ---- Islands: every patch of paint closed off by cracks becomes one flake.
+    const label = new Int32Array(GW * GH), stack = new Int32Array(GW * GH), islands = [];
+    const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1];
+    const FRX = [0, -1, -1, 0], FRY = [0, 0, -1, -1], FLX = [0, 0, -1, -1], FLY = [-1, 0, 0, -1];
+    function outline(id, sx, sy) {            // walk the island's outer edge, paint on the right
+      const inside = (x, y) => x >= 0 && y >= 0 && x < GW && y < GH && label[y * GW + x] === id;
+      const pts = [sx, sy];
+      let x = sx, y = sy, d = 0, guard = 0;
+      for (;;) {
+        let nd = d;
+        if (!inside(x + FRX[d], y + FRY[d])) nd = (d + 1) & 3;
+        else if (inside(x + FLX[d], y + FLY[d])) nd = (d + 3) & 3;
+        if (nd !== d) { if (x !== sx || y !== sy) pts.push(x, y); d = nd; }
+        x += DX[d]; y += DY[d];
+        if ((x === sx && y === sy) || ++guard > 400000) break;
+      }
+      return pts;
+    }
+    function simplify(pts, eps) {             // Douglas-Peucker on the closed outline
+      const n = pts.length / 2;
+      if (n < 5) return pts;
+      const keep = new Uint8Array(n + 1); keep[0] = keep[n] = 1;
+      const X = i => pts[2 * (i % n)], Y = i => pts[2 * (i % n) + 1];
+      let far = 0, fd = -1;
+      for (let i = 1; i < n; i++) { const d = Math.hypot(X(i) - X(0), Y(i) - Y(0)); if (d > fd) { fd = d; far = i; } }
+      keep[far] = 1;
+      const todo = [[0, far], [far, n]];
+      while (todo.length) {
+        const [a, b] = todo.pop();
+        const ax = X(a), ay = Y(a), bx = X(b), by = Y(b), len = Math.hypot(bx - ax, by - ay) || 1;
+        let worst = -1, wd = eps;
+        for (let i = a + 1; i < b; i++) {
+          const d = Math.abs((X(i) - ax) * (by - ay) - (Y(i) - ay) * (bx - ax)) / len;
+          if (d > wd) { wd = d; worst = i; }
+        }
+        if (worst > 0) { keep[worst] = 1; todo.push([a, worst], [worst, b]); }
+      }
+      const out = [];
+      for (let i = 0; i < n; i++) if (keep[i]) out.push(pts[2 * i], pts[2 * i + 1]);
+      return out.length >= 6 ? out : pts;
+    }
+    for (let start = 0; start < label.length; start++) {
+      if (grid[start] || label[start]) continue;
+      const id = islands.length + 1;
+      let top = 0, n = 0, sx = 0, sy = 0, x0 = GW, x1 = 0, y0 = GH, y1 = 0;
+      stack[top++] = start; label[start] = id;
+      while (top) {
+        const i = stack[--top], x = i % GW, y = (i / GW) | 0;
+        n++; sx += x; sy += y;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        if (x > 0 && !grid[i - 1] && !label[i - 1]) { label[i - 1] = id; stack[top++] = i - 1; }
+        if (x < GW - 1 && !grid[i + 1] && !label[i + 1]) { label[i + 1] = id; stack[top++] = i + 1; }
+        if (y > 0 && !grid[i - GW] && !label[i - GW]) { label[i - GW] = id; stack[top++] = i - GW; }
+        if (y < GH - 1 && !grid[i + GW] && !label[i + GW]) { label[i + GW] = id; stack[top++] = i + GW; }
+      }
+      const poly = simplify(outline(id, start % GW, (start / GW) | 0), 0.9).map(v => v * CELL);
+      const path = new Path2D();
+      path.moveTo(poly[0], poly[1]);
+      for (let k = 2; k < poly.length; k += 2) path.lineTo(poly[k], poly[k + 1]);
+      path.closePath();
+      const u = new Float32Array(8);
+      for (let k = 0; k < 8; k++) u[k] = fr();
+      islands.push({ cx: (sx / n + 0.5) * CELL, cy: (sy / n + 0.5) * CELL, cells: n,
+                     r: 0.5 * Math.hypot(x1 - x0 + 1, y1 - y0 + 1) * CELL, poly, path, u, tEnc: 0,
+                     rel: 1, life: 0, vx: 0, vy: 0, spin: 0, tumble: 0, axis: 0 });
+    }
+    // An island is closed off once the last crack along its edge has formed.
+    for (let i = 0; i < grid.length; i++) {
+      if (!grid[i]) continue;
+      const x = i % GW, y = (i / GW) | 0, t = gridT[i];
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const xx = x + dx, yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= GW || yy >= GH) continue;
+        const l = label[yy * GW + xx];
+        if (l && islands[l - 1].tEnc < t) islands[l - 1].tEnc = t;
+      }
+    }
+    // Which islands touch each stretch of crack, so strokes can be skipped once those islands are gone.
+    for (const c of cracks) {
+      const n = c.t.length, chunks = Math.max(1, Math.ceil((n - 1) / CHUNK));
+      c.adj = [];
+      for (let q = 0; q < chunks; q++) {
+        const ids = new Set();
+        for (let k = q * CHUNK; k <= Math.min(n - 1, (q + 1) * CHUNK); k++) {
+          const x = (c.pts[2 * k] / CELL) | 0, y = (c.pts[2 * k + 1] / CELL) | 0;
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            const xx = x + dx, yy = y + dy;
+            if (xx < 0 || yy < 0 || xx >= GW || yy >= GH) continue;
+            const l = label[yy * GW + xx];
+            if (l) ids.add(l - 1);
+          }
+        }
+        c.adj.push([...ids]);
+      }
+      c.until = new Float32Array(chunks);
+    }
+    return { cracks, islands, byRelease: [], floodWidth: 2 * (maxD * CELL + CELL) + 8 };
+  }
+
+  // ---- Flakes: when each island lets go and how it moves. Cheap, so redone on every setting change.
+  function prepareFlakes(net) {
+    const isl = net.islands, n = isl.length;
+    const baseKey = f => P.order === 'top' ? f.cy : P.order === 'bottom' ? -f.cy
+      : P.order === 'centre' ? Math.hypot(f.cx - SIM_W / 2, f.cy - SIM_H / 2) : f.tEnc;
+    const idx = isl.map((_, i) => i);
+    idx.sort((a, b) => baseKey(isl[a]) - baseKey(isl[b]));
+    const mixed = new Float32Array(n);
+    idx.forEach((i, rank) => { mixed[i] = (1 - P.orderVar) * (rank / n) + P.orderVar * isl[i].u[0]; });
+    idx.sort((a, b) => mixed[a] - mixed[b]);
+    const lastRelease = Math.max(P.start + 0.08, 1 - P.flakeLife * 0.85);
+    idx.forEach((i, rank) => {
+      const f = isl[i], u = f.u;
+      const closed = GROW * Math.pow(Math.min(1, f.tEnc / STEPS), 1 / 1.15) + 0.02;
+      f.rel = Math.min(0.97, Math.max(closed, P.start + (lastRelease - P.start) * biasInv(rank / n, P.releaseCurve)));
+      f.life = Math.max(0.02, Math.min(1 - f.rel, P.flakeLife * vary(u[1], P.flakeLifeVar * 0.8)));
+      const dir = u[2] * Math.PI * 2, kick = P.kick * 700 * vary(u[3], P.kickVar);
+      f.vx = Math.cos(dir) * kick; f.vy = Math.sin(dir) * kick * 0.7;
+      f.spin = P.spin * 7 * (u[4] < 0.5 ? -1 : 1) * vary(u[5], P.spinVar);
+      f.tumble = P.tumble * 10 * (0.6 + 0.8 * u[6]);
+      f.axis = u[7] * Math.PI;
+    });
+    net.byRelease = isl.slice().sort((a, b) => a.rel - b.rel);
+    for (const c of net.cracks) {
+      let whole = 0;
+      c.adj.forEach((ids, q) => {
+        let m = 0;
+        for (const id of ids) if (isl[id].rel > m) m = isl[id].rel;
+        c.until[q] = m; if (m > whole) whole = m;
+      });
+      for (let q = 0; q < c.until.length; q++) if (!c.adj[q].length) c.until[q] = whole || 2;
+    }
+    holes.stale = true;
   }
 
   // ---- One frame: which parts of which cracks exist at progress p, and how wide each is.
@@ -318,12 +504,15 @@ input[type="range"] { accent-color: var(--accent); }
 
   function buildPaths(net, p) {
     const u = Math.min(1, Math.pow(p / GROW, 1.15)), uS = u * STEPS;
-    const s = (p - FLOOD_FROM) / (1 - FLOOD_FROM);
-    const e = s <= 0 ? 0 : Math.pow(Math.min(1, s), 1.7);
+    let e = 0;
+    if (P.mode === 'widen') {
+      const s = (p - P.start) / (1 - P.start);
+      e = s <= 0 ? 0 : Math.pow(Math.min(1, s), 1.7);
+    }
     const paths = new Map();
     for (const c of net.cracks) {
       if (c.t[0] > uS) break;                       // cracks are stored in order of appearance
-      const t = c.t, pts = c.pts;
+      const t = c.t, pts = c.pts, scale = P.thick * vary(c.wr, P.thickVar * 0.8);
       let n = t.length;
       if (t[n - 1] > uS) {
         let lo = 0, hi = n - 1;
@@ -331,20 +520,26 @@ input[type="range"] { accent-color: var(--accent); }
         n = lo + 1;
       }
       if (n < 2) continue;
+      const flaking = e === 0 && P.mode === 'flake';
+      let run = null, runQ = -1;                   // current unbroken run of one width
       for (let i = 0; i < n - 1;) {
         let j = Math.min(n - 1, i + CHUNK);
+        if (flaking && p >= c.until[(i / CHUNK) | 0]) { i = j; run = null; continue; }   // paint on both sides has gone
         const age = Math.max(0, u - t[j] / STEPS), rel = u > 0 ? age / u : 0;
-        let w = 0.9 + (3.4 - 0.6 * c.level) * (1 - Math.exp(-age * 4.5)) + 3 * age;
+        let w = 0.9 + scale * ((3.4 - 0.6 * c.level) * bias(age / 0.6, P.thickCurve) + 3 * age);
         if (e > 0) w += net.floodWidth * Math.pow(e, 1 + 1.4 * (1 - rel));   // young cracks lag behind
         const q = quant(w);
-        let path = paths.get(q);
-        if (!path) { path = new Path2D(); paths.set(q, path); }
-        path.moveTo(pts[2 * i], pts[2 * i + 1]);
+        if (q !== runQ || !run) {
+          run = paths.get(q);
+          if (!run) { run = new Path2D(); paths.set(q, run); }
+          run.moveTo(pts[2 * i], pts[2 * i + 1]); runQ = q;
+        }
         if (w > 14) {               // wide strokes hide the wiggle, so draw them with far fewer points
           if (w > 40) j = Math.min(n - 1, i + CHUNK * 3);
-          path.lineTo(pts[2 * j], pts[2 * j + 1]);
+          run.lineTo(pts[2 * j], pts[2 * j + 1]);
         } else {
-          for (let k = i + 1; k <= j; k++) path.lineTo(pts[2 * k], pts[2 * k + 1]);
+          for (let k = i + 2; k < j; k += 2) run.lineTo(pts[2 * k], pts[2 * k + 1]);
+          run.lineTo(pts[2 * j], pts[2 * j + 1]);
         }
         i = j;
       }
@@ -400,13 +595,15 @@ input[type="range"] { accent-color: var(--accent); }
   const $ = id => document.getElementById(id);
   const playBtn = $('play'), scrub = $('scrub'), readout = $('readout');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const patterns = [null, null];
 
   let seed = 48213, net = null;
   let p = 0, playing = false, lastT = 0, holdUntil = 0, swapped = false;
-  let duration = 2.5;
+  let duration = 3, regenQueued = false;
 
   function regenerate() {
-    net = generate(seed, +$('centres').value);
+    net = generate(seed);
+    prepareFlakes(net);
     $('seedVal').textContent = 'pattern ' + seed;
   }
 
@@ -416,37 +613,103 @@ input[type="range"] { accent-color: var(--accent); }
       const lw = widthOf(w);
       if (lw <= 0.15) continue;
       g.lineWidth = Math.max(lw, 0.7 / s);
+      const thin = lw * s < 3.2;                   // round ends only where they can be seen
+      g.lineCap = thin ? 'butt' : 'round'; g.lineJoin = thin ? 'bevel' : 'round';
       g.stroke(path);
     }
     g.restore();
   }
 
+  function drawFlakes(g, s, pattern) {
+    const grav = P.gravity * GRAVITY;
+    g.save(); g.scale(s, s); g.lineJoin = 'round';
+    for (const f of net.islands) {
+      const tau = p - f.rel;
+      if (tau < 0 || tau >= f.life) continue;
+      const k = tau / f.life;
+      const x = f.cx + f.vx * tau, y = f.cy + f.vy * tau + 0.5 * grav * tau * tau;
+      if (y - f.r > SIM_H + 30 || y + f.r < -30 || x + f.r < -30 || x - f.r > SIM_W + 30) continue;
+      const flip = Math.cos(f.tumble * tau);
+      if (Math.abs(flip) < 0.04) continue;                    // edge-on
+      const size = 1 + (P.endScale - 1) * Math.pow(k, 1.4);
+      g.save();
+      g.globalAlpha = P.fade > 0 ? Math.min(1, (1 - k) / P.fade) : 1;
+      g.translate(x, y); g.rotate(f.spin * tau + f.axis); g.scale(1, flip); g.rotate(-f.axis);
+      g.scale(size, size); g.translate(-f.cx, -f.cy);
+      g.fillStyle = flip > 0 ? pattern : FLAKE_BACK;          // the back of a flake is bare ground
+      g.fill(f.path);
+      const shade = 0.55 * (1 - Math.abs(flip));
+      if (shade > 0.02) { g.fillStyle = 'rgba(0,0,0,' + shade.toFixed(3) + ')'; g.fill(f.path); }
+      g.strokeStyle = RIM; g.lineWidth = 1.1 / size; g.stroke(f.path);
+      g.restore();
+    }
+    g.restore();
+  }
+
+  // Holes left by released flakes. Kept between frames and only added to while playing forward.
+  const holeC = document.createElement('canvas'), hctx = holeC.getContext('2d');
+  const rimC = document.createElement('canvas'), rctx = rimC.getContext('2d');
+  const holes = { p: -1, next: 0, stale: true };
+  function updateHoles(W, H, s) {
+    if (holes.stale || p < holes.p || holeC.width !== W || holeC.height !== H) {
+      holeC.width = rimC.width = W; holeC.height = rimC.height = H;
+      holes.next = 0; holes.stale = false;
+    }
+    const list = net.byRelease;
+    if (holes.next < list.length && list[holes.next].rel <= p) {
+      const add = new Path2D();
+      while (holes.next < list.length && list[holes.next].rel <= p) {
+        const q = list[holes.next++].poly;
+        add.moveTo(q[0], q[1]);
+        for (let k = 2; k < q.length; k += 2) add.lineTo(q[k], q[k + 1]);
+        add.closePath();
+      }
+      hctx.setTransform(s, 0, 0, s, 0, 0); hctx.lineJoin = 'round'; hctx.lineWidth = 2 * EXPAND;
+      hctx.fill(add); hctx.stroke(add);
+      rctx.setTransform(s, 0, 0, s, 0, 0); rctx.lineJoin = 'round'; rctx.lineWidth = 2 * EXPAND + 2.4;
+      rctx.strokeStyle = RIM; rctx.stroke(add);
+    }
+    holes.p = p;
+  }
+
+  // Everything of clip A that is still in the frame at progress p, drawn on the offscreen layer.
+  function drawPaintLayer(W, H, s, clipIndex) {
+    const A = clips[clipIndex];
+    if (!patterns[clipIndex]) patterns[clipIndex] = octx.createPattern(A, 'no-repeat');
+    const paths = buildPaths(net, p), flaking = P.mode === 'flake';
+    if (flaking) updateHoles(W, H, s);
+    octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalAlpha = 1; octx.globalCompositeOperation = 'source-over';
+    octx.clearRect(0, 0, W, H);
+    octx.drawImage(A, 0, 0, W, H);
+    octx.strokeStyle = RIM;                                   // dark edges along cracks and holes
+    strokeAll(octx, paths, s, w => w + 1);
+    if (flaking) octx.drawImage(rimC, 0, 0);
+    octx.globalCompositeOperation = 'destination-out';        // open the cracks and the holes
+    strokeAll(octx, paths, s, revealWidth);
+    if (flaking) octx.drawImage(holeC, 0, 0);
+    octx.globalCompositeOperation = 'source-over';
+    if (flaking) drawFlakes(octx, s, patterns[clipIndex]);
+  }
+
   function draw() {
     const W = cv.width, H = cv.height, s = W / SIM_W;
-    const A = clips[swapped ? 1 : 0], B = clips[swapped ? 0 : 1];
+    const a = swapped ? 1 : 0, B = clips[1 - a];
     const matte = $('matte').checked;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-    if (matte) {
-      ctx.fillStyle = p >= 1 ? '#fff' : '#000'; ctx.fillRect(0, 0, W, H);
-      if (p > 0 && p < 1) { ctx.strokeStyle = '#fff'; strokeAll(ctx, buildPaths(net, p), s, revealWidth); }
+    if (p <= 0) {
+      if (matte) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); } else ctx.drawImage(clips[a], 0, 0, W, H);
     } else if (p >= 1) {
-      ctx.drawImage(B, 0, 0, W, H);
+      if (matte) { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); } else ctx.drawImage(B, 0, 0, W, H);
     } else {
-      ctx.drawImage(A, 0, 0, W, H);
-      if (p > 0) {
-        const paths = buildPaths(net, p);
-        // dark crack edges on clip A
-        octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalCompositeOperation = 'source-over';
-        octx.clearRect(0, 0, W, H); octx.strokeStyle = '#140d09';
-        strokeAll(octx, paths, s, w => w + 1);
-        ctx.globalAlpha = 0.88; ctx.drawImage(off, 0, 0); ctx.globalAlpha = 1;
-        // clip B showing through the opened cracks
-        octx.clearRect(0, 0, W, H); octx.strokeStyle = '#fff';
-        strokeAll(octx, paths, s, revealWidth);
-        octx.globalCompositeOperation = 'source-in';
-        octx.drawImage(B, 0, 0, W, H);
-        ctx.drawImage(off, 0, 0);
+      drawPaintLayer(W, H, s, a);
+      if (matte) {
+        octx.globalCompositeOperation = 'source-in'; octx.fillStyle = '#000'; octx.fillRect(0, 0, W, H);
+        octx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+      } else {
+        ctx.drawImage(B, 0, 0, W, H);
       }
+      ctx.drawImage(off, 0, 0);
     }
     const frames = Math.max(1, Math.round(duration * FPS));
     readout.textContent = 'frame ' + Math.round(p * frames) + ' / ' + frames;
@@ -493,24 +756,104 @@ input[type="range"] { accent-color: var(--accent); }
       const k = Math.max(SIM_W / img.width, SIM_H / img.height);
       const w = img.width * k, h = img.height * k;
       c.getContext('2d').drawImage(img, (SIM_W - w) / 2, (SIM_H - h) / 2, w, h);
-      clips[index] = c; URL.revokeObjectURL(url); draw();
+      clips[index] = c; patterns[index] = null; URL.revokeObjectURL(url); draw();
     };
     img.onerror = () => URL.revokeObjectURL(url);
     img.src = url;
   }
 
+  // ---- Controls, built from the GROUPS table
+  function changed(id) {
+    if (REGEN.has(id)) {
+      if (!regenQueued) { regenQueued = true; requestAnimationFrame(() => { regenQueued = false; regenerate(); if (!playing) draw(); }); }
+    } else {
+      prepareFlakes(net);
+      if (!playing) draw();
+    }
+  }
+  function spark(canvas, b) {
+    const g = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+    g.clearRect(0, 0, w, h);
+    g.strokeStyle = getComputedStyle(canvas).color; g.lineWidth = 2; g.lineJoin = 'round';
+    g.beginPath();
+    for (let i = 0; i <= 24; i++) {
+      const x = i / 24, y = bias(x, b);
+      g[i ? 'lineTo' : 'moveTo'](2 + x * (w - 4), h - 2 - y * (h - 4));
+    }
+    g.stroke();
+  }
+  function register(id, value, regen, sync) {
+    P[id] = DEFAULTS[id] = value;
+    if (regen) REGEN.add(id);
+    controls.push({ id, sync });
+  }
+  function slider(id, min, max, step, value, regen, show) {
+    const el = document.createElement('input');
+    el.type = 'range'; el.id = id; el.min = min; el.max = max; el.step = step; el.value = value;
+    const sync = () => { el.value = P[id]; show(P[id]); };
+    el.addEventListener('input', () => { P[id] = +el.value; show(P[id]); changed(id); });
+    register(id, value, regen, sync);
+    return el;
+  }
+  function subRow(kind, def, regen, parentLabel) {
+    const row = document.createElement('label'); row.className = 'sub'; row.htmlFor = def.id;
+    const name = document.createElement('span'); name.textContent = kind === 'curve' ? (def.label || 'Curve') : 'Variety';
+    const tail = kind === 'curve' ? document.createElement('canvas') : document.createElement('output');
+    if (kind === 'curve') { tail.width = 52; tail.height = 32; }
+    const show = v => { if (kind === 'curve') spark(tail, v); else tail.textContent = Math.round(v * 100); };
+    const el = kind === 'curve' ? slider(def.id, -1, 1, 0.05, def.value, regen, show) : slider(def.id, 0, 1, 0.05, def.value, regen, show);
+    el.setAttribute('aria-label', parentLabel + ', ' + name.textContent.toLowerCase());
+    row.append(name, el, tail);
+    return row;
+  }
+  for (const grp of GROUPS) {
+    const box = document.createElement('details'); box.className = 'group'; box.open = grp.open;
+    const sum = document.createElement('summary');
+    sum.innerHTML = grp.title + ' <small>' + grp.hint + '</small>';
+    const grid = document.createElement('div'); grid.className = 'params';
+    for (const d of grp.params) {
+      const wrap = document.createElement('div'); wrap.className = 'param';
+      const lab = document.createElement('label'); lab.htmlFor = d.id; lab.append(d.label);
+      wrap.append(lab);
+      if (d.options) {
+        const sel = document.createElement('select'); sel.id = d.id;
+        for (const [v, text] of d.options) sel.add(new Option(text, v));
+        sel.value = d.value;
+        sel.addEventListener('change', () => { P[d.id] = sel.value; changed(d.id); });
+        register(d.id, d.value, d.regen, () => { sel.value = P[d.id]; });
+        wrap.append(sel);
+      } else {
+        const out = document.createElement('output'); lab.append(out);
+        const fmt = d.fmt || (v => String(v));
+        wrap.append(slider(d.id, d.min, d.max, d.step, d.value, d.regen, v => { out.textContent = fmt(v); }));
+      }
+      if (d.variety || d.curve) {
+        const subs = document.createElement('div'); subs.className = 'subs';
+        if (d.variety) subs.append(subRow('variety', d.variety, d.regen, d.label));
+        if (d.curve) subs.append(subRow('curve', d.curve, d.regen, d.label));
+        wrap.append(subs);
+      }
+      grid.append(wrap);
+    }
+    box.append(sum, grid);
+    $('groups').append(box);
+  }
+  $('groups').style.cssText = 'display:flex;flex-direction:column;gap:12px';
+  const syncAll = () => controls.forEach(c => c.sync());
+
   playBtn.addEventListener('click', toggle);
   cv.addEventListener('click', toggle);
   scrub.addEventListener('input', () => { playing = false; holdUntil = 0; p = scrub.value / 1000; draw(); });
-  $('centres').addEventListener('input', e => { $('centresVal').textContent = e.target.value; regenerate(); draw(); });
   $('dur').addEventListener('input', e => { duration = +e.target.value; $('durVal').textContent = duration.toFixed(1) + ' s'; draw(); });
   $('reroll').addEventListener('click', () => { seed = Math.floor(Math.random() * 90000) + 10000; regenerate(); draw(); });
+  $('reset').addEventListener('click', () => { Object.assign(P, DEFAULTS); syncAll(); regenerate(); draw(); });
   $('matte').addEventListener('change', draw);
   $('fileA').addEventListener('change', e => loadClip(e.target.files[0], 0));
   $('fileB').addEventListener('change', e => loadClip(e.target.files[0], 1));
 
+  syncAll();
   regenerate();
-  if (reduced) { $('loop').checked = false; p = 0.6; }
+  if (reduced) { $('loop').checked = false; p = 0.62; }
   new ResizeObserver(resize).observe(cv);
   resize();
   if (!reduced) play();
