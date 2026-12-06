@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craquelure transition</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: one column, the frame first, transport under it, settings and notes below. */
+  --bg: #eceeea;
+  --panel: #f7f8f5;
+  --ink: #1d211f;
+  --muted: #5d655f;
+  --line: #cdd3cc;
+  --accent: #1f6f64;
+  --accent-ink: #ffffff;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141716; --panel: #1c201e; --ink: #e6e9e4; --muted: #9aa39c;
+    --line: #313733; --accent: #5fbfae; --accent-ink: #0c1513;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141716; --panel: #1c201e; --ink: #e6e9e4; --muted: #9aa39c;
+  --line: #313733; --accent: #5fbfae; --accent-ink: #0c1513;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 16px/1.5 var(--body);
+  padding: 28px 16px 48px;
+}
+main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-direction: column; gap: 4px; }
+h1 { font: 600 clamp(26px, 5vw, 36px)/1.1 var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--muted); max-width: 62ch; }
+.stage {
+  position: relative; aspect-ratio: 16 / 9; width: 100%;
+  background: #000; border-radius: 6px; overflow: hidden;
+  border: 1px solid var(--line);
+}
+.stage canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+.transport { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.transport input[type="range"] { flex: 1 1 180px; min-width: 0; }
+.readout { font: 500 13px/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+button, .file {
+  font: 500 14px/1 var(--body); color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  padding: 10px 14px; cursor: pointer;
+}
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); min-width: 84px; }
+button:focus-visible, .file:focus-within, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.file { display: inline-flex; align-items: center; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+input[type="range"] { accent-color: var(--accent); }
+.settings {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 22px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label, .check { font-size: 14px; }
+.field label span { font: 500 13px/1 var(--mono); color: var(--muted); float: right; font-variant-numeric: tabular-nums; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; }
+.notes { display: flex; flex-direction: column; gap: 8px; max-width: 65ch; }
+.notes h2 { font: 600 18px/1.2 var(--display); margin: 6px 0 0; }
+.notes p { margin: 0; color: var(--muted); }
+.notes strong { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Craquelure transition</h1>
+    <p>Old paint cracks its way from clip A to clip B. Drag the slider to step through it, or change how many places the cracks start from.</p>
+  </header>
+
+  <div class="stage"><canvas id="cv" width="1600" height="900" aria-label="Preview of the transition. Click to play or pause."></canvas></div>
+
+  <div class="transport">
+    <button class="primary" id="play" type="button">Play</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Progress through the transition">
+    <span class="readout" id="readout">frame 0 / 63</span>
+  </div>
+
+  <div class="settings">
+    <div class="field">
+      <label for="centres">Starting points <span id="centresVal">8</span></label>
+      <input id="centres" type="range" min="1" max="24" value="8">
+    </div>
+    <div class="field">
+      <label for="dur">Length <span id="durVal">2.5 s</span></label>
+      <input id="dur" type="range" min="0.5" max="6" step="0.1" value="2.5">
+    </div>
+    <div class="field">
+      <div class="row">
+        <button id="reroll" type="button">New pattern</button>
+        <span class="readout" id="seedVal">pattern 0</span>
+      </div>
+      <div class="row">
+        <label class="check" for="loop"><input id="loop" type="checkbox" checked> Loop</label>
+        <label class="check" for="matte"><input id="matte" type="checkbox"> Show matte</label>
+      </div>
+    </div>
+    <div class="field">
+      <div class="row">
+        <label class="file" for="fileA">Choose clip A<input id="fileA" type="file" accept="image/*"></label>
+        <label class="file" for="fileB">Choose clip B<input id="fileB" type="file" accept="image/*"></label>
+      </div>
+    </div>
+  </div>
+
+  <section class="notes">
+    <h2>How it grows</h2>
+    <p><strong>Hairlines first.</strong> One starting point sends out a few long cracks. More starting points appear as the transition runs, each one sooner than the last. A crack stops when it meets another, and side cracks branch off at roughly right angles, which is what gives craquelure its net of small islands.</p>
+    <p><strong>Then the paint gives way.</strong> Older cracks are wider than young ones. From about 40% onward every crack keeps widening until the islands of clip A are gone.</p>
+    <p><strong>Same pattern every time.</strong> The whole crack network is worked out once from the pattern number, and each frame is drawn only from the progress value. That is why it scrubs cleanly in both directions, and why a render would match the preview.</p>
+    <p><strong>Show matte</strong> displays the transition as white on black. Exported as a video, that matte could drive the wipe in most editors.</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const SIM_W = 1600, SIM_H = 900, CELL = 3;
+  const GW = Math.ceil(SIM_W / CELL), GH = Math.ceil(SIM_H / CELL);
+  const STEPS = 420, STEP = 2.6;   // growth is simulated in 420 steps of 2.6 px
+  const GROW = 0.78;               // share of the transition during which new cracks appear
+  const FLOOD_FROM = 0.42;         // progress at which cracks start widening to cover the frame
+  const FPS = 25, CHUNK = 5;
+
+  function rng(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  // ---- Crack network: computed once per pattern, every point stamped with the step it appeared.
+  function generate(seed, nCentres) {
+    const rnd = rng(seed);
+    const grid = new Int32Array(GW * GH);          // 0 = clear, otherwise crack id + 1
+    const CO = 30, CW = Math.ceil(SIM_W / CO), CH = Math.ceil(SIM_H / CO);
+    const coarse = new Uint8Array(CW * CH);
+    const cracks = [], centres = [], ptRef = [];
+    let active = [];
+
+    function spawn(x, y, ang, level, t, speed) {
+      const c = { id: cracks.length, x, y, ang, level, speed, pts: [x, y], t: [t],
+                  alive: true, grace: 5, curl: (rnd() - 0.5) * 0.014 };
+      cracks.push(c); active.push(c);
+      return c;
+    }
+    function mark(cx, cy, id) {
+      const i = cy * GW + cx;
+      if (!grid[i]) grid[i] = id + 1;
+    }
+    function advance(c, t) {
+      c.ang += c.curl + (rnd() - 0.5) * (0.14 + 0.05 * c.level);
+      if (rnd() < 0.018) c.ang += (rnd() - 0.5) * 1.0;      // occasional kink
+      const nx = c.x + Math.cos(c.ang) * STEP, ny = c.y + Math.sin(c.ang) * STEP;
+      if (nx < 0 || ny < 0 || nx >= SIM_W || ny >= SIM_H) {
+        c.pts.push(nx, ny); c.t.push(t); c.alive = false; return;
+      }
+      const cx = (nx / CELL) | 0, cy = (ny / CELL) | 0, v = grid[cy * GW + cx];
+      if (v && v - 1 !== c.id && c.grace <= 0) {            // met another crack: stop there
+        c.pts.push(nx, ny); c.t.push(t); c.alive = false; return;
+      }
+      const pcx = (c.x / CELL) | 0, pcy = (c.y / CELL) | 0;
+      mark(cx, cy, c.id);
+      if (cx !== pcx && cy !== pcy) mark(cx, pcy, c.id);    // close diagonal gaps so nothing slips through
+      coarse[((ny / CO) | 0) * CW + ((nx / CO) | 0)] = 1;
+      c.x = nx; c.y = ny; c.pts.push(nx, ny); c.t.push(t); c.grace--;
+      ptRef.push(c.id, c.t.length - 1);
+    }
+    function roomAhead(x, y, ang) {
+      for (let k = 3; k <= 8; k++) {
+        const px = x + Math.cos(ang) * STEP * k, py = y + Math.sin(ang) * STEP * k;
+        if (px < 0 || py < 0 || px >= SIM_W || py >= SIM_H) return false;
+        if (grid[((py / CELL) | 0) * GW + ((px / CELL) | 0)]) return false;
+      }
+      return true;
+    }
+    function placeCentre(first) {
+      if (first) return [SIM_W * (0.3 + rnd() * 0.4), SIM_H * (0.3 + rnd() * 0.4)];
+      let best = null, bestScore = -Infinity;
+      for (let k = 0; k < 24; k++) {
+        const x = SIM_W * (0.05 + rnd() * 0.9), y = SIM_H * (0.06 + rnd() * 0.88);
+        let d = Infinity;
+        for (const [qx, qy] of centres) d = Math.min(d, Math.hypot(x - qx, y - qy));
+        if (coarse[((y / CO) | 0) * CW + ((x / CO) | 0)]) d -= 400;   // prefer untouched paint
+        if (d > bestScore) { bestScore = d; best = [x, y]; }
+      }
+      return best;
+    }
+
+    // Distance from every grid cell to the nearest crack, in cells.
+    function distField() {
+      const dist = new Float32Array(GW * GH);
+      for (let i = 0; i < dist.length; i++) dist[i] = grid[i] ? 0 : 1e9;
+      for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+        const i = y * GW + x; let d = dist[i];
+        if (x > 0) d = Math.min(d, dist[i - 1] + 1);
+        if (y > 0) {
+          d = Math.min(d, dist[i - GW] + 1);
+          if (x > 0) d = Math.min(d, dist[i - GW - 1] + 1.414);
+          if (x < GW - 1) d = Math.min(d, dist[i - GW + 1] + 1.414);
+        }
+        dist[i] = d;
+      }
+      for (let y = GH - 1; y >= 0; y--) for (let x = GW - 1; x >= 0; x--) {
+        const i = y * GW + x; let d = dist[i];
+        if (x < GW - 1) d = Math.min(d, dist[i + 1] + 1);
+        if (y < GH - 1) {
+          d = Math.min(d, dist[i + GW] + 1);
+          if (x < GW - 1) d = Math.min(d, dist[i + GW + 1] + 1.414);
+          if (x > 0) d = Math.min(d, dist[i + GW - 1] + 1.414);
+        }
+        dist[i] = d;
+      }
+      return dist;
+    }
+    // Late in the growth, small new starting points open in the largest untouched patches,
+    // so no island of paint is left much bigger than the rest.
+    const VOID_LIMIT = 44 / CELL;
+    function fillVoids(step) {
+      const dist = distField(), picked = [];
+      for (let n = 0; n < 7; n++) {
+        let best = -1, bd = VOID_LIMIT;
+        for (let i = 0; i < dist.length; i++) {
+          const d = dist[i];
+          if (d <= bd || d > 1e8) continue;
+          const x = i % GW, y = (i / GW) | 0;
+          let ok = true;
+          for (const q of picked) if (Math.hypot(x - q[0], y - q[1]) < q[2] * 2.2) { ok = false; break; }
+          if (ok) { bd = d; best = i; }
+        }
+        if (best < 0) break;
+        const gx = best % GW, gy = (best / GW) | 0;
+        picked.push([gx, gy, bd]);
+        const x = (gx + 0.5) * CELL, y = (gy + 0.5) * CELL, base = rnd() * Math.PI * 2;
+        centres.push([x, y]);
+        for (let r = 0; r < 3; r++) spawn(x, y, base + r * Math.PI * 2 / 3 + (rnd() - 0.5) * 0.6, 1, step, 1);
+      }
+    }
+    const voidSteps = [0.5, 0.62, 0.74, 0.84].map(f => Math.floor(STEPS * f));
+
+    // Each starting point arrives sooner after the previous one than the one before it did.
+    const centreSteps = [];
+    for (let i = 0; i < nCentres; i++) {
+      centreSteps.push(Math.floor(STEPS * 0.72 * (1 - Math.pow(1 - i / nCentres, 1.7))));
+    }
+    let nextCentre = 0;
+
+    for (let step = 0; step < STEPS; step++) {
+      const prog = step / STEPS;
+
+      while (nextCentre < nCentres && centreSteps[nextCentre] <= step) {
+        const [x, y] = placeCentre(nextCentre === 0);
+        centres.push([x, y]);
+        const rays = 3 + Math.floor(rnd() * 3), base = rnd() * Math.PI * 2;
+        for (let r = 0; r < rays; r++) {
+          spawn(x, y, base + r * Math.PI * 2 / rays + (rnd() - 0.5) * 0.7, 0, step, 2);
+        }
+        nextCentre++;
+      }
+
+      if (voidSteps.includes(step)) fillVoids(step);
+
+      const n = active.length;
+      for (let i = 0; i < n; i++) {
+        const c = active[i];
+        for (let k = 0; k < c.speed && c.alive; k++) advance(c, step + (k + 1) / c.speed);
+        // side crack from a moving tip
+        if (c.alive && c.level < 5 && c.t.length > 8 && rnd() < 0.012 + 0.02 * prog) {
+          const side = rnd() < 0.5 ? 1 : -1;
+          const ang = c.ang + side * (Math.PI / 2 + (rnd() - 0.5) * 0.7);
+          if (roomAhead(c.x, c.y, ang)) spawn(c.x, c.y, ang, c.level + 1, step, 1);
+        }
+      }
+
+      // side cracks from paint that cracked earlier; more of them as time goes on
+      if (step < STEPS * 0.92 && ptRef.length) {
+        const attempts = 1 + Math.floor(7 * Math.pow(prog, 1.5));
+        for (let a = 0; a < attempts; a++) {
+          const r = Math.floor(rnd() * (ptRef.length / 2)) * 2;
+          const c = cracks[ptRef[r]], j = ptRef[r + 1];
+          if (c.level >= 5 || j < 1 || j >= c.t.length - 1) continue;
+          const dir = Math.atan2(c.pts[2 * j + 3] - c.pts[2 * j - 1], c.pts[2 * j + 2] - c.pts[2 * j - 2]);
+          const ang = dir + (rnd() < 0.5 ? 1 : -1) * Math.PI / 2 + (rnd() - 0.5) * 0.6;
+          const x = c.pts[2 * j], y = c.pts[2 * j + 1];
+          if (roomAhead(x, y, ang)) spawn(x, y, ang, c.level + 1, step, 1);
+        }
+      }
+      active = active.filter(c => c.alive);
+    }
+
+    // Farthest any pixel sits from a crack: sets how wide cracks must get to clear the frame.
+    const dist = distField();
+    let maxD = 0;
+    for (let i = 0; i < dist.length; i++) if (dist[i] > maxD && dist[i] < 1e8) maxD = dist[i];
+    return { cracks, floodWidth: 2 * (maxD * CELL + CELL) + 8 };
+  }
+
+  // ---- One frame: which parts of which cracks exist at progress p, and how wide each is.
+  function quant(w) { return w < 8 ? Math.round(w * 4) / 4 : w < 40 ? Math.round(w) : Math.round(w / 3) * 3; }
+
+  function buildPaths(net, p) {
+    const u = Math.min(1, Math.pow(p / GROW, 1.15)), uS = u * STEPS;
+    const s = (p - FLOOD_FROM) / (1 - FLOOD_FROM);
+    const e = s <= 0 ? 0 : Math.pow(Math.min(1, s), 1.7);
+    const paths = new Map();
+    for (const c of net.cracks) {
+      if (c.t[0] > uS) break;                       // cracks are stored in order of appearance
+      const t = c.t, pts = c.pts;
+      let n = t.length;
+      if (t[n - 1] > uS) {
+        let lo = 0, hi = n - 1;
+        while (lo < hi) { const m = (lo + hi + 1) >> 1; if (t[m] <= uS) lo = m; else hi = m - 1; }
+        n = lo + 1;
+      }
+      if (n < 2) continue;
+      for (let i = 0; i < n - 1;) {
+        let j = Math.min(n - 1, i + CHUNK);
+        const age = Math.max(0, u - t[j] / STEPS), rel = u > 0 ? age / u : 0;
+        let w = 0.9 + (3.4 - 0.6 * c.level) * (1 - Math.exp(-age * 4.5)) + 3 * age;
+        if (e > 0) w += net.floodWidth * Math.pow(e, 1 + 1.4 * (1 - rel));   // young cracks lag behind
+        const q = quant(w);
+        let path = paths.get(q);
+        if (!path) { path = new Path2D(); paths.set(q, path); }
+        path.moveTo(pts[2 * i], pts[2 * i + 1]);
+        if (w > 14) {               // wide strokes hide the wiggle, so draw them with far fewer points
+          if (w > 40) j = Math.min(n - 1, i + CHUNK * 3);
+          path.lineTo(pts[2 * j], pts[2 * j + 1]);
+        } else {
+          for (let k = i + 1; k <= j; k++) path.lineTo(pts[2 * k], pts[2 * k + 1]);
+        }
+        i = j;
+      }
+    }
+    return paths;
+  }
+
+  const revealWidth = w => w - 1.3 - Math.min(2.2, w * 0.05);
+
+  // ---- Stand-in clips, painted in code so the page needs no image files.
+  function paintScene(pal, seed, label) {
+    const c = document.createElement('canvas'); c.width = SIM_W; c.height = SIM_H;
+    const g = c.getContext('2d'), r = rng(seed);
+    const sky = g.createLinearGradient(0, 0, 0, SIM_H * 0.72);
+    pal.sky.forEach((col, i) => sky.addColorStop(i / (pal.sky.length - 1), col));
+    g.fillStyle = sky; g.fillRect(0, 0, SIM_W, SIM_H);
+    const ox = SIM_W * pal.orb[0], oy = SIM_H * pal.orb[1];
+    const glow = g.createRadialGradient(ox, oy, 0, ox, oy, 380);
+    glow.addColorStop(0, pal.glow); glow.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, SIM_W, SIM_H);
+    g.fillStyle = pal.disc; g.beginPath(); g.arc(ox, oy, 44, 0, Math.PI * 2); g.fill();
+    pal.hills.forEach((col, layer) => {
+      const y0 = SIM_H * (0.5 + layer * 0.12), a1 = 30 + r() * 40, a2 = 10 + r() * 22;
+      const f1 = 0.002 + r() * 0.003, f2 = 0.008 + r() * 0.01, ph1 = r() * 9, ph2 = r() * 9;
+      g.fillStyle = col; g.beginPath(); g.moveTo(0, SIM_H);
+      for (let x = 0; x <= SIM_W; x += 8) g.lineTo(x, y0 + Math.sin(x * f1 + ph1) * a1 + Math.sin(x * f2 + ph2) * a2);
+      g.lineTo(SIM_W, SIM_H); g.closePath(); g.fill();
+    });
+    g.lineCap = 'round';
+    for (let i = 0; i < 2600; i++) {               // loose brushwork
+      const x = r() * SIM_W, y = r() * SIM_H, len = 14 + r() * 40, a = (r() - 0.5) * 0.9;
+      g.strokeStyle = (r() < 0.5 ? 'rgba(255,255,255,' : 'rgba(0,0,0,') + (0.02 + r() * 0.04) + ')';
+      g.lineWidth = 2 + r() * 6;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); g.stroke();
+    }
+    const vig = g.createRadialGradient(SIM_W / 2, SIM_H / 2, SIM_H * 0.35, SIM_W / 2, SIM_H / 2, SIM_W * 0.68);
+    vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(0,0,0,0.38)');
+    g.fillStyle = vig; g.fillRect(0, 0, SIM_W, SIM_H);
+    g.font = '600 30px ui-monospace, Menlo, Consolas, monospace';
+    g.fillStyle = 'rgba(255,255,255,0.8)'; g.fillText(label, 40, SIM_H - 40);
+    return c;
+  }
+  const clips = [
+    paintScene({ sky: ['#b98a4e', '#dcbf86', '#e9d4a2', '#cf9558'], orb: [0.7, 0.36], glow: 'rgba(255,238,190,0.75)', disc: '#fff3cf',
+                 hills: ['#8a6a3c', '#6b4d2a', '#4a3520', '#2e2216'] }, 11, 'CLIP A'),
+    paintScene({ sky: ['#0d1b3a', '#17386b', '#2b6f9c', '#6fb7c4'], orb: [0.27, 0.24], glow: 'rgba(200,230,255,0.55)', disc: '#eef7ff',
+                 hills: ['#2b6a86', '#1e4f6e', '#143a57', '#0b2439'] }, 29, 'CLIP B')
+  ];
+
+  // ---- Page state and drawing
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const off = document.createElement('canvas'), octx = off.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const playBtn = $('play'), scrub = $('scrub'), readout = $('readout');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let seed = 48213, net = null;
+  let p = 0, playing = false, lastT = 0, holdUntil = 0, swapped = false;
+  let duration = 2.5;
+
+  function regenerate() {
+    net = generate(seed, +$('centres').value);
+    $('seedVal').textContent = 'pattern ' + seed;
+  }
+
+  function strokeAll(g, paths, s, widthOf) {
+    g.save(); g.scale(s, s); g.lineCap = 'round'; g.lineJoin = 'round';
+    for (const [w, path] of paths) {
+      const lw = widthOf(w);
+      if (lw <= 0.15) continue;
+      g.lineWidth = Math.max(lw, 0.7 / s);
+      g.stroke(path);
+    }
+    g.restore();
+  }
+
+  function draw() {
+    const W = cv.width, H = cv.height, s = W / SIM_W;
+    const A = clips[swapped ? 1 : 0], B = clips[swapped ? 0 : 1];
+    const matte = $('matte').checked;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+    if (matte) {
+      ctx.fillStyle = p >= 1 ? '#fff' : '#000'; ctx.fillRect(0, 0, W, H);
+      if (p > 0 && p < 1) { ctx.strokeStyle = '#fff'; strokeAll(ctx, buildPaths(net, p), s, revealWidth); }
+    } else if (p >= 1) {
+      ctx.drawImage(B, 0, 0, W, H);
+    } else {
+      ctx.drawImage(A, 0, 0, W, H);
+      if (p > 0) {
+        const paths = buildPaths(net, p);
+        // dark crack edges on clip A
+        octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalCompositeOperation = 'source-over';
+        octx.clearRect(0, 0, W, H); octx.strokeStyle = '#140d09';
+        strokeAll(octx, paths, s, w => w + 1);
+        ctx.globalAlpha = 0.88; ctx.drawImage(off, 0, 0); ctx.globalAlpha = 1;
+        // clip B showing through the opened cracks
+        octx.clearRect(0, 0, W, H); octx.strokeStyle = '#fff';
+        strokeAll(octx, paths, s, revealWidth);
+        octx.globalCompositeOperation = 'source-in';
+        octx.drawImage(B, 0, 0, W, H);
+        ctx.drawImage(off, 0, 0);
+      }
+    }
+    const frames = Math.max(1, Math.round(duration * FPS));
+    readout.textContent = 'frame ' + Math.round(p * frames) + ' / ' + frames;
+    scrub.value = Math.round(p * 1000);
+    playBtn.textContent = playing ? 'Pause' : (p >= 1 ? 'Replay' : 'Play');
+  }
+
+  function tick(now) {
+    if (!playing) return;
+    if (holdUntil) {
+      if (now >= holdUntil) { holdUntil = 0; swapped = !swapped; p = 0; lastT = now; draw(); }
+    } else {
+      p = Math.min(1, p + (now - lastT) / (duration * 1000)); lastT = now;
+      draw();
+      if (p >= 1) {
+        if ($('loop').checked) holdUntil = now + 900;
+        else { playing = false; draw(); return; }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  function play() {
+    if (p >= 1) { p = 0; }
+    holdUntil = 0; playing = true; lastT = performance.now();
+    requestAnimationFrame(tick); draw();
+  }
+  function pause() { playing = false; holdUntil = 0; draw(); }
+  const toggle = () => (playing ? pause() : play());
+
+  function resize() {
+    const cssW = cv.clientWidth || 800;
+    const w = Math.round(Math.min(1400, cssW * Math.min(2, window.devicePixelRatio || 1)));
+    const h = Math.round(w * 9 / 16);
+    if (cv.width !== w) { cv.width = w; cv.height = h; }
+    off.width = cv.width; off.height = cv.height;
+    draw();
+  }
+
+  function loadClip(file, index) {
+    if (!file) return;
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = SIM_W; c.height = SIM_H;
+      const k = Math.max(SIM_W / img.width, SIM_H / img.height);
+      const w = img.width * k, h = img.height * k;
+      c.getContext('2d').drawImage(img, (SIM_W - w) / 2, (SIM_H - h) / 2, w, h);
+      clips[index] = c; URL.revokeObjectURL(url); draw();
+    };
+    img.onerror = () => URL.revokeObjectURL(url);
+    img.src = url;
+  }
+
+  playBtn.addEventListener('click', toggle);
+  cv.addEventListener('click', toggle);
+  scrub.addEventListener('input', () => { playing = false; holdUntil = 0; p = scrub.value / 1000; draw(); });
+  $('centres').addEventListener('input', e => { $('centresVal').textContent = e.target.value; regenerate(); draw(); });
+  $('dur').addEventListener('input', e => { duration = +e.target.value; $('durVal').textContent = duration.toFixed(1) + ' s'; draw(); });
+  $('reroll').addEventListener('click', () => { seed = Math.floor(Math.random() * 90000) + 10000; regenerate(); draw(); });
+  $('matte').addEventListener('change', draw);
+  $('fileA').addEventListener('change', e => loadClip(e.target.files[0], 0));
+  $('fileB').addEventListener('change', e => loadClip(e.target.files[0], 1));
+
+  regenerate();
+  if (reduced) { $('loop').checked = false; p = 0.6; }
+  new ResizeObserver(resize).observe(cv);
+  resize();
+  if (!reduced) play();
+})();
+</script>
+</body>
+</html>

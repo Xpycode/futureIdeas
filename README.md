@@ -31,6 +31,7 @@ These candidates come from the October 15 research. Their order is not a build q
 | [SoundHarvest](ideas/soundharvest/README.md) | Reuse sounds hidden in personal footage | Exploring; research note | Separate utility or a Penumbra action with a VAM audio view? |
 | [DriftCheck](ideas/driftcheck/README.md) | Diagnose audio slipping out of sync | Exploring; research note | Can real long takes be diagnosed reliably, including ambiguous cases? |
 | [Open & Go](ideas/open-and-go/README.md) | Berlin transit app with personal transfer times | Selected for a personal build; spec and draft core package | Does the draft core build and pass on recorded fixtures? |
+| [Craquelure transition](ideas/craquelure-transition/README.md) | A cut that cracks like old paint from one clip to the next | Inbox; concept note and browser prototype | Does the exported matte work as a wipe in a real editor? |
 
 ## Features and combined ideas
 

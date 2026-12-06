@@ -7,3 +7,5 @@ For each entry, note the date, the problem or observation, who experiences it, a
 ## New ideas
 
 The [October 16 portfolio scan](research/2026-10-16-portfolio-opportunities.md#new-ideas-from-the-portfolio) proposes recording passports, browser-delivery preflight, schedule revision review, culture shortlists, archive reconnect review and a palette workbench. These are hypotheses to discuss, not selected projects. Existing candidates are in the [index](README.md).
+
+- **2026-12-06, craquelure transition.** A video transition where cracks spread like old paint, thicken, and start from new centres until the next clip shows through. Now has a [concept note and browser prototype](ideas/craquelure-transition/README.md).
