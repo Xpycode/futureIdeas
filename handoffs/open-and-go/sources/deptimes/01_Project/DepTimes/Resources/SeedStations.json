@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "stations": [
+    { "id": "900170019", "name": "Allee der Kosmonauten/Poelchaustr. (Berlin)" },
+    { "id": "900171003", "name": "S Springpfuhl (Berlin)" },
+    { "id": "900007103", "name": "U Voltastr. (Berlin)" },
+    { "id": "900007102", "name": "S+U Gesundbrunnen Bhf (Berlin)" }
+  ]
+}

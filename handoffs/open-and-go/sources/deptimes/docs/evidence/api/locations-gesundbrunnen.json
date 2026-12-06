@@ -1,0 +1,74 @@
+[
+	{
+		"type": "stop",
+		"id": "900007102",
+		"name": "S+U Gesundbrunnen Bhf (Berlin)",
+		"location": {
+			"type": "location",
+			"id": "900007102",
+			"latitude": 52.548638,
+			"longitude": 13.388372
+		},
+		"products": {
+			"suburban": true,
+			"subway": true,
+			"tram": false,
+			"bus": true,
+			"ferry": false,
+			"express": true,
+			"regional": true
+		},
+		"ids": {
+			"ifopt": "de:11000:900007102"
+		},
+		"stationDHID": "de:11000:900007102"
+	},
+	{
+		"type": "stop",
+		"id": "900321032",
+		"name": "Bad Freienwalde, Gesundbrunnenstr.",
+		"location": {
+			"type": "location",
+			"id": "900321032",
+			"latitude": 52.783139,
+			"longitude": 14.033483
+		},
+		"products": {
+			"suburban": false,
+			"subway": false,
+			"tram": false,
+			"bus": true,
+			"ferry": false,
+			"express": false,
+			"regional": false
+		},
+		"ids": {
+			"ifopt": "de:12064:900321032"
+		},
+		"stationDHID": "de:12064:900321032"
+	},
+	{
+		"type": "stop",
+		"id": "900100041",
+		"name": "Brunnenstr./Invalidenstr. (Berlin)",
+		"location": {
+			"type": "location",
+			"id": "900100041",
+			"latitude": 52.532601,
+			"longitude": 13.398889
+		},
+		"products": {
+			"suburban": false,
+			"subway": false,
+			"tram": true,
+			"bus": true,
+			"ferry": false,
+			"express": false,
+			"regional": false
+		},
+		"ids": {
+			"ifopt": "de:11000:900100041"
+		},
+		"stationDHID": "de:11000:900100041"
+	}
+]

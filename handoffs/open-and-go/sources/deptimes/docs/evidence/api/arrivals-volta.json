@@ -1,0 +1,481 @@
+{
+	"arrivals": [
+		{
+			"tripId": "1|33117|1|86|2102026",
+			"stop": {
+				"type": "stop",
+				"id": "900007103",
+				"name": "U Voltastr. (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900007103",
+					"latitude": 52.541932,
+					"longitude": 13.393154
+				},
+				"products": {
+					"suburban": false,
+					"subway": true,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900007103"
+				},
+				"stationDHID": "de:11000:900007103"
+			},
+			"when": "2026-10-02T15:37:00+02:00",
+			"plannedWhen": "2026-10-02T15:36:00+02:00",
+			"delay": 60,
+			"platform": null,
+			"plannedPlatform": null,
+			"prognosisType": "prognosed",
+			"direction": null,
+			"provenance": "S Nordbahnhof/Gartenstr. (Berlin)",
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-bus-247",
+				"fahrtNr": "76829",
+				"name": "247",
+				"public": true,
+				"adminCode": "BVB---",
+				"productName": "Bus",
+				"mode": "bus",
+				"product": "bus",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				}
+			},
+			"remarks": [
+				{
+					"type": "hint",
+					"code": "OPERATOR",
+					"text": "BVG (Usedomer Str. (Berlin) - U Voltastr. (Berlin))"
+				}
+			],
+			"origin": {
+				"type": "stop",
+				"id": "900007181",
+				"name": "Usedomer Str. (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900007181",
+					"latitude": 52.539918,
+					"longitude": 13.389469
+				},
+				"products": {
+					"suburban": false,
+					"subway": false,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900007181"
+				},
+				"stationDHID": "de:11000:900007181"
+			},
+			"destination": null,
+			"currentTripPosition": {
+				"type": "location",
+				"latitude": 52.540907,
+				"longitude": 13.393109
+			}
+		},
+		{
+			"tripId": "1|54005|14|86|2102026",
+			"stop": {
+				"type": "stop",
+				"id": "900007103",
+				"name": "U Voltastr. (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900007103",
+					"latitude": 52.541932,
+					"longitude": 13.393154
+				},
+				"products": {
+					"suburban": false,
+					"subway": true,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900007103"
+				},
+				"stationDHID": "de:11000:900007103"
+			},
+			"when": "2026-10-02T15:37:00+02:00",
+			"plannedWhen": "2026-10-02T15:37:00+02:00",
+			"delay": 0,
+			"platform": "1",
+			"plannedPlatform": "1",
+			"prognosisType": "prognosed",
+			"direction": null,
+			"provenance": "S+U Wittenau (Berlin)",
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-u-bahn-u8",
+				"fahrtNr": "13898",
+				"name": "U8",
+				"public": true,
+				"adminCode": "BVU---",
+				"productName": "U",
+				"mode": "train",
+				"product": "subway",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				},
+				"color": {
+					"fg": "#fff",
+					"bg": "#005b98"
+				}
+			},
+			"remarks": [
+				{
+					"type": "hint",
+					"code": "OPERATOR",
+					"text": "BVG (S+U Gesundbrunnen Bhf (Berlin) - U Voltastr. (Berlin))"
+				},
+				{
+					"type": "hint",
+					"code": "FK",
+					"text": "Bicycle conveyance"
+				}
+			],
+			"origin": {
+				"type": "stop",
+				"id": "900007102",
+				"name": "S+U Gesundbrunnen Bhf (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900007102",
+					"latitude": 52.548638,
+					"longitude": 13.388372
+				},
+				"products": {
+					"suburban": true,
+					"subway": true,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": true,
+					"regional": true
+				},
+				"ids": {
+					"ifopt": "de:11000:900007102"
+				},
+				"stationDHID": "de:11000:900007102"
+			},
+			"destination": null,
+			"currentTripPosition": {
+				"type": "location",
+				"latitude": 52.542444,
+				"longitude": 13.392741
+			}
+		},
+		{
+			"tripId": "1|54103|17|86|2102026",
+			"stop": {
+				"type": "stop",
+				"id": "900007103",
+				"name": "U Voltastr. (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900007103",
+					"latitude": 52.541932,
+					"longitude": 13.393154
+				},
+				"products": {
+					"suburban": false,
+					"subway": true,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900007103"
+				},
+				"stationDHID": "de:11000:900007103"
+			},
+			"when": "2026-10-02T15:39:00+02:00",
+			"plannedWhen": "2026-10-02T15:39:00+02:00",
+			"delay": 0,
+			"platform": "2",
+			"plannedPlatform": "2",
+			"prognosisType": "prognosed",
+			"direction": null,
+			"provenance": "S+U Hermannstr. (Berlin)",
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-u-bahn-u8",
+				"fahrtNr": "13324",
+				"name": "U8",
+				"public": true,
+				"adminCode": "BVU---",
+				"productName": "U",
+				"mode": "train",
+				"product": "subway",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				},
+				"color": {
+					"fg": "#fff",
+					"bg": "#005b98"
+				}
+			},
+			"remarks": [
+				{
+					"type": "hint",
+					"code": "OPERATOR",
+					"text": "BVG (U Bernauer Str. (Berlin) - U Voltastr. (Berlin))"
+				},
+				{
+					"type": "hint",
+					"code": "FK",
+					"text": "Bicycle conveyance"
+				}
+			],
+			"origin": {
+				"type": "stop",
+				"id": "900007110",
+				"name": "U Bernauer Str. (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900007110",
+					"latitude": 52.537994,
+					"longitude": 13.396229
+				},
+				"products": {
+					"suburban": false,
+					"subway": true,
+					"tram": true,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900007110"
+				},
+				"stationDHID": "de:11000:900007110"
+			},
+			"destination": null,
+			"currentTripPosition": {
+				"type": "location",
+				"latitude": 52.536718,
+				"longitude": 13.397262
+			}
+		},
+		{
+			"tripId": "1|54009|22|86|2102026",
+			"stop": {
+				"type": "stop",
+				"id": "900007103",
+				"name": "U Voltastr. (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900007103",
+					"latitude": 52.541932,
+					"longitude": 13.393154
+				},
+				"products": {
+					"suburban": false,
+					"subway": true,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900007103"
+				},
+				"stationDHID": "de:11000:900007103"
+			},
+			"when": "2026-10-02T15:46:00+02:00",
+			"plannedWhen": "2026-10-02T15:42:00+02:00",
+			"delay": 240,
+			"platform": "1",
+			"plannedPlatform": "1",
+			"prognosisType": "prognosed",
+			"direction": null,
+			"provenance": "S+U Wittenau (Berlin)",
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-u-bahn-u8",
+				"fahrtNr": "13899",
+				"name": "U8",
+				"public": true,
+				"adminCode": "BVU---",
+				"productName": "U",
+				"mode": "train",
+				"product": "subway",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				},
+				"color": {
+					"fg": "#fff",
+					"bg": "#005b98"
+				}
+			},
+			"remarks": [
+				{
+					"type": "hint",
+					"code": "OPERATOR",
+					"text": "BVG (S+U Gesundbrunnen Bhf (Berlin) - U Voltastr. (Berlin))"
+				},
+				{
+					"type": "hint",
+					"code": "FK",
+					"text": "Bicycle conveyance"
+				}
+			],
+			"origin": {
+				"type": "stop",
+				"id": "900007102",
+				"name": "S+U Gesundbrunnen Bhf (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900007102",
+					"latitude": 52.548638,
+					"longitude": 13.388372
+				},
+				"products": {
+					"suburban": true,
+					"subway": true,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": true,
+					"regional": true
+				},
+				"ids": {
+					"ifopt": "de:11000:900007102"
+				},
+				"stationDHID": "de:11000:900007102"
+			},
+			"destination": null,
+			"currentTripPosition": {
+				"type": "location",
+				"latitude": 52.573727,
+				"longitude": 13.353161
+			}
+		},
+		{
+			"tripId": "1|54097|53|86|2102026",
+			"stop": {
+				"type": "stop",
+				"id": "900007103",
+				"name": "U Voltastr. (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900007103",
+					"latitude": 52.541932,
+					"longitude": 13.393154
+				},
+				"products": {
+					"suburban": false,
+					"subway": true,
+					"tram": false,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900007103"
+				},
+				"stationDHID": "de:11000:900007103"
+			},
+			"when": "2026-10-02T15:46:00+02:00",
+			"plannedWhen": "2026-10-02T15:44:00+02:00",
+			"delay": 120,
+			"platform": "2",
+			"plannedPlatform": "2",
+			"prognosisType": "prognosed",
+			"direction": null,
+			"provenance": "S+U Hermannstr. (Berlin)",
+			"line": {
+				"type": "line",
+				"id": "de-vbb-11000000-u-bahn-u8",
+				"fahrtNr": "13325",
+				"name": "U8",
+				"public": true,
+				"adminCode": "BVU---",
+				"productName": "U",
+				"mode": "train",
+				"product": "subway",
+				"operator": {
+					"type": "operator",
+					"id": "berliner-verkehrsbetriebe",
+					"name": "Berliner Verkehrsbetriebe"
+				},
+				"color": {
+					"fg": "#fff",
+					"bg": "#005b98"
+				}
+			},
+			"remarks": [
+				{
+					"type": "hint",
+					"code": "OPERATOR",
+					"text": "BVG (U Bernauer Str. (Berlin) - U Voltastr. (Berlin))"
+				},
+				{
+					"type": "hint",
+					"code": "FK",
+					"text": "Bicycle conveyance"
+				}
+			],
+			"origin": {
+				"type": "stop",
+				"id": "900007110",
+				"name": "U Bernauer Str. (Berlin)",
+				"location": {
+					"type": "location",
+					"id": "900007110",
+					"latitude": 52.537994,
+					"longitude": 13.396229
+				},
+				"products": {
+					"suburban": false,
+					"subway": true,
+					"tram": true,
+					"bus": true,
+					"ferry": false,
+					"express": false,
+					"regional": false
+				},
+				"ids": {
+					"ifopt": "de:11000:900007110"
+				},
+				"stationDHID": "de:11000:900007110"
+			},
+			"destination": null,
+			"currentTripPosition": {
+				"type": "location",
+				"latitude": 52.510038,
+				"longitude": 13.415771
+			}
+		}
+	],
+	"realtimeDataUpdatedAt": 1790948065
+}

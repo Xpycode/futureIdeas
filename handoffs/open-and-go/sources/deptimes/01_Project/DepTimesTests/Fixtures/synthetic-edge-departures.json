@@ -1,0 +1,30 @@
+{
+  "_fixture": "Synthetic edge cases, not captured API evidence. Dates fixed to 2026-10-02.",
+  "departures": [
+    {
+      "tripId": "synthetic-cancelled",
+      "stop": {"type": "stop", "id": "900007103", "name": "U Voltastr. (Berlin)"},
+      "plannedWhen": "2026-10-02T15:40:00+02:00",
+      "when": "2026-10-02T15:45:00+02:00",
+      "cancelled": true,
+      "delay": 300,
+      "direction": null,
+      "provenance": "Do not use for departures",
+      "line": {"name": "X", "product": "future-product"},
+      "remarks": [{"type": "warning", "summary": "Cancelled service", "text": "<b>Plain text only</b>"}]
+    },
+    {
+      "tripId": "synthetic-missing-dates",
+      "stop": {"type": "stop", "id": "900007103", "name": "U Voltastr. (Berlin)"},
+      "when": null,
+      "plannedWhen": null
+    },
+    {
+      "tripId": "synthetic-invalid-prediction",
+      "stop": {"type": "stop", "id": "900007103", "name": "U Voltastr. (Berlin)"},
+      "when": "invalid timestamp",
+      "plannedWhen": "2026-10-02T13:42:00.500Z",
+      "remarks": []
+    }
+  ]
+}

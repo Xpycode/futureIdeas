@@ -2,17 +2,20 @@
 
 **Purpose:** Explore and compare possible future apps and website extensions. This is a research collection, not an application implementation project.
 **Phase:** Discovery
-**Last updated:** 2026-10-16
+**Last updated:** 2026-10-18
 
 ## Now
 
-- **Focus:** Source-backed portfolio research and bounded feasibility investigations for five media candidates.
-- **Next:** Recommended: define ChannelMap playback acceptance for QuickTime Player and one owner-selected NLE; B2 MediaCheck is the CLI research alternative. No app selected.
-- **Scope:** Investigation only. No candidate selected for implementation; no changes to other app repositories or desktop control authorized by this handoff.
-- **Blockers:** None for completed B7 CLI research; broader app feasibility and audition remain unverified. Playback execution is not authorized; commit/push authorized for this research handoff.
+- **Transit handoff:** [Open & Go](handoffs/open-and-go/HANDOFF.md) is prepared for a separate project: zero-tap personal routing plus DepTimes manual station boards. First pickup: create the project, validate the draft core and live API assumptions. [Current session Resume](sessions/2026-10-18.md#resume).
+- **Focus:** Open & Go handoff for a separate app project; media feasibility research retained.
+- **Next:** Continue Open & Go in the new project using the handoff. Media research alternative: scope ChannelMap playback acceptance or investigate B2 MediaCheck; no media app selected.
+- **Scope:** This workspace holds research and the transit handoff. No changes to other app repositories or desktop control performed; app implementation belongs in the new project.
+- **Blockers:** None for reading the transit handoff or creating the new project. Draft core build/live API validation remain open. Media playback acceptance is still pending; desktop control requires explicit permission. Current transit handoff files are uncommitted.
 - **Deferred:** 4 backlog investigations/follow-ups and 4 unconfirmed observations in [TASKS.md](TASKS.md).
 
 ## Recent
+
+- 2026-10-18 — Prepared Open & Go new-project handoff with original draft core and DepTimes source snapshots; no app implementation or tests run.
 
 - 2026-10-16 — Recommended bounded playback acceptance next; prepared research log and Git handoff.
 
@@ -22,7 +25,6 @@
 
 - 2026-10-16 — Passed B6 synthetic PCM/MOV routing and 13 negative controls; reconciled PCM-only proposal.
 
-- 2026-10-16 — Completed B1 ChannelMap source review and defined a sample/video/timing experiment; no new runtime tests run.
 
 ## Details
 

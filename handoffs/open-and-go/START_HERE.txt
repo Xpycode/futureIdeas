@@ -1,0 +1,10 @@
+Continue in a new OpenAndGo project using this complete handoff:
+/Users/sim/ProgrammingProjects/FutureIdeas/handoffs/open-and-go/HANDOFF.md
+
+Read it before setup or implementation. It combines the Open & Go concept from
+FutureIdeas commit 8dd975a with reusable DepTimes infrastructure and includes
+both source snapshots beside the handoff. Build one successor app with zero-tap
+personal routing as the main experience and pinned station boards as a secondary
+workflow. Follow the recorded first steps, preserve the source projects, verify
+the draft core, and collect personal route details when needed. Desktop/app
+control requires explicit permission.

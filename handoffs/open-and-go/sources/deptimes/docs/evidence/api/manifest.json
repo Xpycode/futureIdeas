@@ -1,0 +1,38 @@
+[
+  {
+    "file": "locations-volta.json",
+    "url": "https://v6.vbb.transport.rest/locations?query=voltastr&results=3&addresses=false&poi=false",
+    "capturedAtUTC": "2026-10-02T13:36:42.798109+00:00",
+    "sha256": "f8271f8f54d2d8ec458da7b11199fa9d9195e91bec27619169aaaefcb5128403"
+  },
+  {
+    "file": "locations-kosmonauten.json",
+    "url": "https://v6.vbb.transport.rest/locations?query=Allee%20der%20Kosmonauten%2FPoelchaustr&results=3&addresses=false&poi=false",
+    "capturedAtUTC": "2026-10-02T13:36:43.820043+00:00",
+    "sha256": "9034adfccd037e7c58863fdc68d582bceacc445b8b2404e6de1792f2ba07ec71"
+  },
+  {
+    "file": "locations-springpfuhl.json",
+    "url": "https://v6.vbb.transport.rest/locations?query=S%20Springpfuhl&results=3&addresses=false&poi=false",
+    "capturedAtUTC": "2026-10-02T13:36:43.687921+00:00",
+    "sha256": "8553690a4eef3552c2ce312967b38d2201299b9415f87e35f9d994d78f40fada"
+  },
+  {
+    "file": "locations-gesundbrunnen.json",
+    "url": "https://v6.vbb.transport.rest/locations?query=S%2BU%20Gesundbrunnen&results=3&addresses=false&poi=false",
+    "capturedAtUTC": "2026-10-02T13:36:41.323738+00:00",
+    "sha256": "e61b35c384a1314234b8a18b59468458baa1c62755278fe1673816327abaf33a"
+  },
+  {
+    "file": "departures-volta.json",
+    "url": "https://v6.vbb.transport.rest/stops/900007103/departures?duration=30&results=5",
+    "capturedAtUTC": "2026-10-02T13:36:43.820116+00:00",
+    "sha256": "d84c6df819bf3ed87a1ae6339a9c00ea450055efa2e633a010a3c80afa15178f"
+  },
+  {
+    "file": "arrivals-volta.json",
+    "url": "https://v6.vbb.transport.rest/stops/900007103/arrivals?duration=30&results=5",
+    "capturedAtUTC": "2026-10-02T13:36:43.697295+00:00",
+    "sha256": "796d437063f409eabcc922bc3d15e413abe5a23a10ecde08e5794a8d4399948f"
+  }
+]

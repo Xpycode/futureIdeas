@@ -1,0 +1,292 @@
+{
+  "prepared": "2026-10-18",
+  "open_and_go_commit": "8dd975ad6cc5dda4d6ca46b67ef604380499e7ba",
+  "deptimes_checkout_head": null,
+  "deptimes_checkout_status": "Source folder exists; .git absent. Files are a local snapshot with unverified Git provenance.",
+  "files": [
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/App/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/App/AppRootView.swift",
+      "sha256": "e539e71076d080da8b3ad006d2d88fc3e29a7e43bc3a2adb4397cfb3e85a8a37"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/App/DepTimesApp.swift",
+      "sha256": "f1f691275ec33d687c166610237b1ef8d388f5f1f5f4bd5d1c7f1ac19ef89f91"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Models/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Models/APIModels.swift",
+      "sha256": "36729c6802127941c7e968f8fe249184d99ef7f81b227ff3db422a6bf7637a30"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Models/BoardEntry.swift",
+      "sha256": "62b16d3541bfb1d362761f1d4a8fc1eab7f36db9da723ea07191914cdbfe89a8"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Models/BoardMode.swift",
+      "sha256": "db03647aafef019a52cbf67351e44da09f893a4d9377bfb8521bfc11ea3b49b0"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Models/BoardSnapshot.swift",
+      "sha256": "f9918c048abeafe59fba3a75d65a3a57b8b270ab0f6074d11bf9dbc8fbff7994"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Models/Station.swift",
+      "sha256": "0c1312c57089bb6d19283ea27aff6d4e83f5e43e33c1af47c9ec22bd3bbaa1d2"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Resources/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Resources/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "sha256": "d39aa29958684f53f00d95f55b457022825a1335e7a8087dcd0601178797cc37"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Resources/Assets.xcassets/Contents.json",
+      "sha256": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Resources/SeedStations.json",
+      "sha256": "9851ebd1fc5ff686ceca027a52c45fb4eed5fe2a306a69d0ed5e097985da88ce"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Services/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Services/Contracts.swift",
+      "sha256": "17a77e0f2c48eabe6bb49b33e019f56d11845864e923c3712d814a282a611601"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Services/JSONBoardCache.swift",
+      "sha256": "fe0960cec6bebe3220182ef4a9490a301caf2c0417a14677f2bc6a6bc80f93b6"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Services/JSONPinsStore.swift",
+      "sha256": "d3204e686680d27ebb561370bf960bf2b7af85f8659dfc6a9f8dc8e67ef57f9d"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Services/VBBClient.swift",
+      "sha256": "060efeabfd3c96eb8a2be43442b10c030bc0755a4aeed2d68918b2214b1fec20"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/ViewModels/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimes/Views/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimesTests/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimesTests/APIModelTests.swift",
+      "sha256": "8a60c68fef34b50458cfc51b55b86d74141b4600027bd2dc6c17848503e39b60"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimesTests/BoardCacheTests.swift",
+      "sha256": "36be78f3f0c6b5b2724a7dff1ec86609975a95227291befe43feeebf7c48f184"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimesTests/Fixtures/arrivals-volta.json",
+      "sha256": "796d437063f409eabcc922bc3d15e413abe5a23a10ecde08e5794a8d4399948f"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimesTests/Fixtures/departures-volta.json",
+      "sha256": "d84c6df819bf3ed87a1ae6339a9c00ea450055efa2e633a010a3c80afa15178f"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimesTests/Fixtures/locations-volta.json",
+      "sha256": "f8271f8f54d2d8ec458da7b11199fa9d9195e91bec27619169aaaefcb5128403"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimesTests/Fixtures/synthetic-edge-departures.json",
+      "sha256": "92de5a509768c785605b9aa682a965f2389c641e624069a229e3155af110c1c8"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimesTests/PinsStoreTests.swift",
+      "sha256": "334b014ec9cb29cf30c1a4a2ff8bbb0c3406d3b06c47488250b5d008f21f1a91"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimesTests/TestSupport.swift",
+      "sha256": "f4939611f76e64c90612925511371380447a63b30ce0e689fafb41361f9918c8"
+    },
+    {
+      "path": "sources/deptimes/01_Project/DepTimesTests/VBBClientTests.swift",
+      "sha256": "ff2b5b62a3a12ec251a9dcb1bfe72a459d7d6f622fe8b538c79b31983d79942d"
+    },
+    {
+      "path": "sources/deptimes/AGENTS.md",
+      "sha256": "344e9157b02acf2ecdfbd950f81b226aabab8f7665368a07a411d2e378147530"
+    },
+    {
+      "path": "sources/deptimes/HANDOFF.md",
+      "sha256": "8e59e7c695bd94770a3e8b354cfbc078a2931dc62fde386fec46352ab022f002"
+    },
+    {
+      "path": "sources/deptimes/IMPLEMENTATION_PLAN.md",
+      "sha256": "a495eaab8b163d095e940f10830d6fc5f06919aeee171e47a52bba9de7ade4af"
+    },
+    {
+      "path": "sources/deptimes/README.md",
+      "sha256": "05ce6f75b4078bff4be4e169ab94277c92ea5d96856e7c430f61de22d53d7aeb"
+    },
+    {
+      "path": "sources/deptimes/docs/PROJECT_STATE.md",
+      "sha256": "f3527d37d1ff4db4e68ed35eb5f65e75983ef6e4d50ffc42867ea5d609c0a71c"
+    },
+    {
+      "path": "sources/deptimes/docs/decisions.md",
+      "sha256": "9b955fc363d3aea02267d3fc614cdffb621623025ccd4ffa25409ecc144c4cfa"
+    },
+    {
+      "path": "sources/deptimes/docs/evidence/api/README.md",
+      "sha256": "83001d7053d99cc24f43463eb235fcd8fcad11ba79dabb61e8e52bcfb90c6f09"
+    },
+    {
+      "path": "sources/deptimes/docs/evidence/api/arrivals-volta.json",
+      "sha256": "796d437063f409eabcc922bc3d15e413abe5a23a10ecde08e5794a8d4399948f"
+    },
+    {
+      "path": "sources/deptimes/docs/evidence/api/departures-volta.json",
+      "sha256": "d84c6df819bf3ed87a1ae6339a9c00ea450055efa2e633a010a3c80afa15178f"
+    },
+    {
+      "path": "sources/deptimes/docs/evidence/api/locations-gesundbrunnen.json",
+      "sha256": "e61b35c384a1314234b8a18b59468458baa1c62755278fe1673816327abaf33a"
+    },
+    {
+      "path": "sources/deptimes/docs/evidence/api/locations-kosmonauten.json",
+      "sha256": "9034adfccd037e7c58863fdc68d582bceacc445b8b2404e6de1792f2ba07ec71"
+    },
+    {
+      "path": "sources/deptimes/docs/evidence/api/locations-springpfuhl.json",
+      "sha256": "8553690a4eef3552c2ce312967b38d2201299b9415f87e35f9d994d78f40fada"
+    },
+    {
+      "path": "sources/deptimes/docs/evidence/api/locations-volta.json",
+      "sha256": "f8271f8f54d2d8ec458da7b11199fa9d9195e91bec27619169aaaefcb5128403"
+    },
+    {
+      "path": "sources/deptimes/docs/evidence/api/manifest.json",
+      "sha256": "a9cc433070be1a5f96788d0180726e4f24a987492e85a1f3bf7cbe5b122744a4"
+    },
+    {
+      "path": "sources/deptimes/docs/product-brief.md",
+      "sha256": "a0128eb2ccfe9d2555a46f47956cefa3771885a1361ca743cfa482ff95a36b5b"
+    },
+    {
+      "path": "sources/deptimes/docs/sessions/2026-10-05.md",
+      "sha256": "ff9667e33f9e31621304290689437457dc0bb1e83b57a299e24cd8ca708e336e"
+    },
+    {
+      "path": "sources/deptimes/docs/verification/wave3-services.md",
+      "sha256": "4600cbf2fc12b29afa6de76ecd1ecb94ddc021210d058272319a75efc8c99548"
+    },
+    {
+      "path": "sources/deptimes/specs/deptimes-v1.md",
+      "sha256": "f3f2695fb0e9eeb839f35f28a72baf9167401a546ba3d0575c937abc9cc75936"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Package.swift",
+      "sha256": "3197e23abf21b0bd0b3d0518ee8c9e18751a9b863d5e1186376e678657b3af21"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/README.md",
+      "sha256": "dfcd6c93fccce956fefb4402af1da48d83b64ad0d6b0287bc581a3565bdc37a5"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Sources/OpenAndGoCore/Domain/PersonalTimes.swift",
+      "sha256": "bd808721c9c2003c0ff1ccaed80169f3b4972da96608c24cdb321d567ac54b87"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Sources/OpenAndGoCore/Domain/Ranker.swift",
+      "sha256": "8c64032ed6f52cfc50916e1089e86cead14ef60861254d8ae611ae31edd16fab"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Sources/OpenAndGoCore/Domain/RouteChainer.swift",
+      "sha256": "55cf33e2ead601c9d06af76a7e7c0240b9e70f8d30787cdc8cd7186a789099af"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Sources/OpenAndGoCore/Domain/RouteModels.swift",
+      "sha256": "3a248d54e15c4bf7045bf0d6654fb8f8b48444eb8466e9b0cadc2a4cf49181b4"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Sources/OpenAndGoCore/Domain/ShiftMatcher.swift",
+      "sha256": "feb0a0050734b88ddab7d817d470bbfa0bef4766f662fdc168cb10a29dcb0f43"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Sources/OpenAndGoCore/Transit/TransitModels.swift",
+      "sha256": "53df4ea9e447aa2bb3466329d7a0e276564a746a88269877d004b0bcd74b8db2"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Sources/OpenAndGoCore/Transit/TransitSnapshot.swift",
+      "sha256": "68b54a92b6a3bac39d17857855a23ca6e634c7619f4c2d6d8a538e20b83fa67f"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Sources/OpenAndGoCore/Transit/TransportRestEndpoint.swift",
+      "sha256": "3463c5f2483e92dee1d7f90c220691f6b2c70a9597d33e1903794873a182ecbb"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Tests/OpenAndGoCoreTests/Fixtures/arrivals-ostkreuz.json",
+      "sha256": "3739e7a12a37e8a7e111bb04a8940cb73336fa4a823a4348884ce18764c6eb74"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Tests/OpenAndGoCoreTests/Fixtures/arrivals-workstop.json",
+      "sha256": "b8f9e53ca8e4c928933b5ef8856605cfb0a32bd367747ea8f48dff5ff803a368"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Tests/OpenAndGoCoreTests/Fixtures/departures-jannowitzbruecke.json",
+      "sha256": "429a210cd4eb53f5ed96bf1540ad3a6ad48bcb79267ba72b1610c1cd510e15f1"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Tests/OpenAndGoCoreTests/Fixtures/departures-ostkreuz.json",
+      "sha256": "39277b6993a4aa83d5fd765e257b6eb17395370854bfc41ff319c8331f74fe83"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Tests/OpenAndGoCoreTests/Fixtures/journeys-hafas.json",
+      "sha256": "335340b9a5b96ae1521834272557e78d61f2528eb199055a8a5f4024179bdcd3"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Tests/OpenAndGoCoreTests/PersonalTimesTests.swift",
+      "sha256": "c9dbc77ef922024ee51dc423a8cdf788ef4786480a463318b61169dda5cbd084"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Tests/OpenAndGoCoreTests/RankerTests.swift",
+      "sha256": "0de1e4ca48feb45a7d97f64b2dcf4e01851a01e906643c2ab9d208844e495b48"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Tests/OpenAndGoCoreTests/RouteChainerTests.swift",
+      "sha256": "7c050cd5b91b9dec877363f418b5fba4c2d13b9b1b3cef0a0ef4040c6d5621d0"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/OpenAndGoCore/Tests/OpenAndGoCoreTests/TestSupport.swift",
+      "sha256": "49a4d69be2cb0dce45d6041a3e004ad16e0777266fb4b75fc2a0b9d44d3c95ad"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/README.md",
+      "sha256": "5ea4024653657cfcb67ba9bb12558fa6499803488c9efb605c53aef85ab5b09e"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/ideas/open-and-go/SPEC.md",
+      "sha256": "aca7fc9c13325bee726e1b49bd1600fb55b6edf8ddde608f5b00973374d597b6"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/research/2026-10-17-open-and-go-api-verification.md",
+      "sha256": "c108f0da430168cc824cbde852d933e6f83c2f7c22443be5ec422040bb3575d3"
+    },
+    {
+      "path": "sources/futureideas-8dd975a/sessions/2026-10-17.md",
+      "sha256": "c2cf4ede04d801c856c631189515b08d5bd7e377216ae7abfb32375681a7029a"
+    }
+  ]
+}

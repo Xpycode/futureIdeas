@@ -4,6 +4,8 @@ A workspace for finding, researching and comparing ideas for what to build next.
 
 ## Start here
 
+The [Open & Go new-project handoff](handoffs/open-and-go/HANDOFF.md) combines the October 17 transit-app concept with reusable DepTimes services. It includes both source snapshots and a continuation prompt for a separate app project.
+
 For session continuity, read [project state](PROJECT_STATE.md), [research follow-ups](TASKS.md), and the [session log](sessions/2026-10-16.md).
 
 - Capture rough thoughts in the [inbox](INBOX.md).
