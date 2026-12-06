@@ -1,6 +1,8 @@
 # Craquelure transition
 
-**Status:** Inbox · **Updated:** 2026-12-06
+> **Moved 2026-12-06.** Craquelure is now its own project: [Xpycode/Craquelure](https://github.com/Xpycode/Craquelure) (private), local folder `/Users/sim/ProgrammingProjects/1-macOS/FCP-Plugins/Craquelure`. That repository holds copies of these documents and is canonical from here on; this folder is kept as the research record and is no longer updated.
+
+**Status:** Moved to own project (later track) · **Updated:** 2026-12-06
 
 A video transition for Final Cut Pro in which clip A cracks like old paint: hairline cracks spread from a few starting points, thicken and lengthen, new starting points keep appearing, and the paint flakes off until clip B has replaced A.
 

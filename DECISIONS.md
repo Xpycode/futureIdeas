@@ -2,6 +2,14 @@
 
 Record what to explore, combine, pursue or park, why, and what would justify revisiting it. Historical recommendations remain proposals until explicitly adopted.
 
+## 2026 12 06 — Craquelure moves to its own project
+
+**Decision:** Continue Craquelure (filter as FCP title and effect, plus the transition idea as a later track) in its own repository, [Xpycode/Craquelure](https://github.com/Xpycode/Craquelure) (private), local folder `/Users/sim/ProgrammingProjects/1-macOS/FCP-Plugins/Craquelure`.
+
+**Reason:** The FxPlug SDK is installed and the build starts at M0; implementation belongs in a project repository, not in this research collection.
+
+**Effect:** The spec, handoff, source check, prototype and transition material were copied there with links rewritten; that copy is canonical. [ideas/craquelure](ideas/craquelure/README.md) and [ideas/craquelure-transition](ideas/craquelure-transition/README.md) stay here as the research record. B9 is tracked there as M0, S1 and S2.
+
 ## 2026 12 06 — Craquelure personal build
 
 **Decision:** Record the owner's Craquelure handoff as a selected personal build and write its first spec here until a project repository exists.

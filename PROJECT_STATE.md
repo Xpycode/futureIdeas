@@ -15,6 +15,7 @@
 
 ## Recent
 
+- 2026-12-06 — Craquelure (filter and transition) moved to its own project, [Xpycode/Craquelure](https://github.com/Xpycode/Craquelure) (private). Merged the three open research branches (Craquelure spec, Craquelure transition, tile square) and committed the uncommitted 2026-10-18 Open & Go handoff.
 - 2026-12-06 — Craquelure handoff turned into spec v0.1 after an owner interview; platform claims source-checked; Python prototype of the crack geometry run. Next: B9 on a Mac.
 - 2026-12-06 — New inbox idea: craquelure transition for Final Cut Pro. Browser prototype with falling flakes and value, variety and curve controls; particle-parameter research recorded. No status decision; next question is a Motion template test on a Mac.
 - 2026-11-20 — Captured the [tile square](ideas/tile-square/README.md) idea for MousePlus and QuickStatsPanel and a KinoB scraper last-run note in the inbox.

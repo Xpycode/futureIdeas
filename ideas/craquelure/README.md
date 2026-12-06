@@ -1,6 +1,8 @@
 # Craquelure
 
-**Status:** Selected (personal build, owner handoff) · **Updated:** 2026-12-06
+> **Moved 2026-12-06.** Craquelure is now its own project: [Xpycode/Craquelure](https://github.com/Xpycode/Craquelure) (private), local folder `/Users/sim/ProgrammingProjects/1-macOS/FCP-Plugins/Craquelure`. That repository holds copies of these documents and is canonical from here on; this folder is kept as the research record and is no longer updated.
+
+**Status:** Moved to own project · **Updated:** 2026-12-06
 
 An FxPlug 4 filter for Motion and Final Cut Pro that grows sparse, tapered paint cracks on a stencil layer, procedurally and live, from whatever text is typed.
 
