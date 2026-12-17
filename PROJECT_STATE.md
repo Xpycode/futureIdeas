@@ -2,7 +2,7 @@
 
 **Purpose:** Explore and compare possible future apps and website extensions. This is a research collection, not an application implementation project.
 **Phase:** Discovery
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-17
 
 ## Now
 
@@ -15,6 +15,7 @@
 
 ## Recent
 
+- 2026-12-17 — New inbox idea: [Sun window](ideas/sun-window/README.md), an iOS warning when sunshine is forecast for the day after tomorrow in a chosen time span. Next question: does a Shortcuts automation cover it?
 - 2026-12-06 — Craquelure (filter and transition) moved to its own project, [Xpycode/Craquelure](https://github.com/Xpycode/Craquelure) (private). Merged the three open research branches (Craquelure spec, Craquelure transition, tile square) and committed the uncommitted 2026-10-18 Open & Go handoff.
 - 2026-12-06 — Craquelure handoff turned into spec v0.1 after an owner interview; platform claims source-checked; Python prototype of the crack geometry run. Next: B9 on a Mac.
 - 2026-12-06 — New inbox idea: craquelure transition for Final Cut Pro. Browser prototype with falling flakes and value, variety and curve controls; particle-parameter research recorded. No status decision; next question is a Motion template test on a Mac.

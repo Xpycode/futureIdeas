@@ -34,6 +34,7 @@ These candidates come from the October 15 research. Their order is not a build q
 | [DriftCheck](ideas/driftcheck/README.md) | Diagnose audio slipping out of sync | Exploring; research note | Can real long takes be diagnosed reliably, including ambiguous cases? |
 | [Tile square](ideas/tile-square/README.md) | Shared tile layout for the MousePlus and QuickStatsPanel HUDs | Inbox; concept note | Does a 4×4 tile square read better than the ring for QuickStatsPanel's stats? |
 | [Open & Go](ideas/open-and-go/README.md) | Berlin transit app with personal transfer times | Selected for a personal build; spec and draft core package | Does the draft core build and pass on recorded fixtures? |
+| [Sun window](ideas/sun-window/README.md) | iPhone warning when sunshine is forecast in a chosen time span two days ahead | Inbox; concept note | Does a Shortcuts automation already cover it, or is an app needed? |
 | [Craquelure](ideas/craquelure/README.md) | Procedural paint cracks on stencil titles in Final Cut Pro and Motion | Moved to its own project [Xpycode/Craquelure](https://github.com/Xpycode/Craquelure) (private) | Continued there: M0 pass-through, spikes S1 and S2 |
 | [Craquelure transition](ideas/craquelure-transition/README.md) | A Final Cut Pro transition that cracks and flakes like old paint | Moved to the Craquelure project as a later track | Continued there |
 
