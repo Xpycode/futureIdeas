@@ -32,7 +32,11 @@ Smallest useful version:
 
 ## Evidence and open questions
 
-Known: nothing checked yet. Assumptions to verify before going further:
+Known:
+
+- **2026-12-17, owner check:** the built-in Shortcuts action *Get Weather Forecast* offers no hourly option on the owner's iPhone, so a shortcut can't check a time span with Apple's forecast. A shortcut could still call a weather web service (Open-Meteo, no key needed) with *Get Contents of URL*; not yet tried.
+
+Assumptions to verify before going further:
 
 - **Data source.** Apple WeatherKit gives an hourly forecast with condition and cloud cover on iOS; Open-Meteo is a free alternative with an hourly sunshine-duration field. Check which fields each offers, their forecast range, terms and cost.
 - **Running the check on time.** iOS background refresh is not guaranteed to run at a set hour. Options: background app refresh with best effort, a server that sends push notifications, or letting the user's Shortcuts automation trigger it. This decides how much infrastructure the idea needs.
@@ -42,7 +46,7 @@ Known: nothing checked yet. Assumptions to verify before going further:
 
 ## Next investigation
 
-Can it be done without an app? Build the Shortcuts automation for one place and one span, let it run for two weeks, and note each alert against what the weather actually was. Worth building an app if the shortcut is awkward to set up or unreliable to trigger; park it if the shortcut covers the need.
+Can it be done without an app? The built-in forecast action has no hourly data, so build the Shortcuts automation on Open-Meteo's hourly sunshine duration instead, for one place and one span. Let it run for two weeks and note each alert against what the weather actually was. Worth building an app if the shortcut is awkward to set up or unreliable to trigger; park it if the shortcut covers the need.
 
 ## Related material
 
